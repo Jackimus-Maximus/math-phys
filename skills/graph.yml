@@ -37,6 +37,21 @@ skills:
     ac9: null
     description: Simplify ratios, divide quantities in a ratio and work with rates.
 
+  # ---- maths: number theory
+  - id: ma.nt.divisibility
+    name: Divisibility and prime factorisation
+    area: maths
+    prerequisites: []
+    ac9: null
+    description: Reason about factors, multiples and divisibility, write a whole number as a product of primes, and use the factorisation to decide divisibility or list factors.
+
+  - id: ma.nt.factorpairs
+    name: Integer factor pairs
+    area: maths
+    prerequisites: [ma.nt.divisibility]
+    ac9: null
+    description: List the integer factor pairs of a number systematically, including negative pairs where the problem allows, and justify that the list is complete.
+
   # ---- maths: algebra
   - id: ma.alg.simplify
     name: Simplifying expressions
