@@ -20,9 +20,10 @@ For each problem:
    Problem solving over theory - the statement asks, it does not teach.
 3. Write the hint ladder (nudge first, near-method last, never the answer), then the worked
    solution with every step and the final answer's unit and rounding.
-4. Put the final answer in the front matter in the right answer kind, then check it yourself by
-   code where the kind allows (sympy or a numeric recomputation through Bash) and record the check
-   in `## Check`. This is the author's own check; it does not replace verification by a separate
+4. Put the final answer in the front matter in the right answer kind, with a `check` calculation
+   written from the statement's numbers (format doc, "The `check` calculation"). Run
+   `uv run python tools/check.py` until it passes for your problems, and describe the check in
+   `## Check`. This is the author's own check; it does not replace verification by a separate
    worker.
 5. Match the stated difficulty to the scale in the format doc, and the skills to `skills/graph.yml`.
    If the brief needs a skill the graph does not have, stop and say so; do not add skills.

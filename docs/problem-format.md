@@ -2,8 +2,8 @@
 
 One problem per file: `problems/<area>/<id>.md`, where `<area>` is `maths` or `physics`. The file is
 YAML front matter (data the tools and agents query) followed by Markdown sections (what a person
-reads). The validator that enforces this format comes with the repo tools (pull request 3b); until
-then, this document is the contract.
+reads). `tools/check.py` enforces this format and runs every answer's `check` (see "Running the
+checks" below).
 
 ## Example
 
@@ -21,6 +21,7 @@ answer:
   value: 6.67
   unit: m/s
   tolerance: 0.01
+  check: 18 km / (45 min)
 status: draft
 author: problem-author
 verified_by: null
@@ -57,7 +58,7 @@ $$v = \frac{d}{t} = \frac{18\,000\ \text{m}}{2\,700\ \text{s}} = 6.67\ \text{m/s
 | `skills` | yes | Skill ids from `skills/graph.yml`, the main skill first |
 | `difficulty` | yes | 1-5 within its main skill (scale below) |
 | `time_minutes` | yes | Expected time for a learner at that skill's level |
-| `answer` | yes | The final answer in a form code can check (answer kinds below) |
+| `answer` | yes | The final answer in a form code can check, with its `check` calculation (answer kinds below) |
 | `status` | yes | `draft`, `verified` or `retired` |
 | `author` | yes | The worker definition or person that wrote it |
 | `verified_by` | yes | `null` until verified; then the verifier and date, e.g. `problem-verifier 02/01/2027` |
@@ -79,14 +80,38 @@ Every problem's final answer is checkable by code, except `explain`.
 
 | `kind` | Fields | Checked by |
 |--------|--------|------------|
-| `numeric` | `value`, `unit` (physics: required; maths: omit), `tolerance` (relative, default `0.01`), optional `sig_figs` | Recomputing the value; units by dimensional analysis |
-| `exact` | `value` as a string: integer, fraction `3/4`, surd `2*sqrt(3)`, or multiple of pi | Symbolic equality (sympy) |
-| `expression` | `value` as a string in sympy syntax, `variables` list | Symbolic equivalence: simplify(answer - value) == 0 |
-| `set` | `value` as a list, e.g. solutions of an equation | Set equality, each element as `exact` |
-| `explain` | `rubric`: list of points a full answer makes | Judged against the rubric by the marker; used sparingly |
+| `numeric` | `value`, `unit` (physics: required; maths: omit), `tolerance` (relative, default `0.01`), optional `sig_figs`, `check` | `check` evaluated with pint (with a unit) or sympy (without), converted to `unit`, within `tolerance` of `value` |
+| `exact` | `value` as a string: integer, fraction `3/4`, surd `2*sqrt(3)`, or multiple of pi; `check` | Symbolic equality of `check` and `value` (sympy) |
+| `expression` | `value` as a string in sympy syntax, `variables` list, `check` | Symbolic equivalence: simplify(check - value) == 0 |
+| `set` | `value` as a list, e.g. solutions of an equation; optional `variables`; `check` | `check` evaluates to the same elements, each compared as `exact` |
+| `explain` | `rubric`: list of points a full answer makes | No code check; judged against the rubric by the marker; used sparingly |
 
-Several final answers (parts a, b, c) use `parts`: a list of answers, each with a `label` and its
-own kind. Each part is then checked and recorded on its own.
+Several final answers (parts a, b, c) use `parts`: a list of answers, each with a `label`, its own
+kind and its own `check`. Each part is then checked and recorded on its own.
+
+### The `check` calculation
+
+`check` is the calculation that produces the answer, written from the statement's own numbers, so
+code can recompute it rather than trust the typed `value`:
+
+| Kind | Example `check` |
+|------|-----------------|
+| `numeric` with a unit | `18 km / (45 min)` - a pint expression; converted to `unit` |
+| `numeric` without a unit | `3/4 * 120` - a sympy expression |
+| `exact` | `1/2 + 1/4` |
+| `expression` | `(x + 1)*(x + 2)` against `value: x**2 + 3*x + 2` |
+| `set` | `solve(x**2 - 4, x)` against `value: ["2", "-2"]` |
+
+A `verified` problem must have a `check` on every answer except `explain`; a `draft` without one is
+a warning. A `check` is code: it is evaluated by sympy or pint, and reviewed like any other code.
+
+## Running the checks
+
+```bash
+uv sync                           # once, and after pyproject.toml changes
+uv run python tools/check.py      # graph, problems, sheets and every check; PASS or FAIL
+uv run pytest -q                  # the checker's own tests
+```
 
 ## Sections
 

@@ -19,6 +19,7 @@ carries whatever explanation is needed.
 | `problems/<area>/` | One file per problem, `<id>.md`; areas `maths` and `physics` |
 | `sheets/` | Sheet definitions (`<sheet-id>.yml`); rendered PDFs are not committed |
 | `.claude/agents/` | Worker definitions: `problem-author`, `problem-verifier` |
+| `tools/check.py`, `tests/` | The validator and answer checker, and its tests; dependencies in `pyproject.toml` (uv) |
 
 ## Public repo: no learner data, ever
 
@@ -51,6 +52,8 @@ This repo is public. It holds content only.
 - **A statement change after a problem has been used bumps its `version`** (see the format doc).
   Attempts refer to `id@version`, so an old attempt always points at the wording the learner saw.
 - **Ids are permanent.** Never reuse or renumber an id; retire a problem with `status: retired`.
+- **Run the checks before a pull request:** `uv run python tools/check.py` and `uv run pytest -q`
+  must pass, and the pull request says so.
 - **Docs are part of every change.** A change to a format or rule updates the doc that states it in
   the same pull request.
 - **Report faithfully.** Say what was checked and how; a check not run is reported as not run.

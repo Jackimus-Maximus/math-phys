@@ -13,5 +13,13 @@ into printable sheets.
 | [docs/sheets.md](docs/sheets.md) | How problems become printable sheets |
 | [skills/graph.yml](skills/graph.yml) | The skills problems are written for, and their prerequisites |
 
+## Checks
+
+```bash
+uv sync
+uv run python tools/check.py   # validates the skill graph, problems and sheets; re-runs every answer's check
+uv run pytest -q
+```
+
 Part of the Jackimus-Maximus organisation: repos for learning maths, physics, AI and agentic
 development.

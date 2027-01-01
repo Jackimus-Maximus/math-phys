@@ -3,7 +3,7 @@
 A sheet is an ordered set of verified problems, rendered to a PDF the learner writes on with a pen
 on an iPad. The completed PDF comes back through a shared iCloud folder and is read by the
 organisation's ingest, which transcribes and marks each answer. This document fixes what the ingest
-relies on, so the renderer (pull request 3b) and the ingest can be built against the same contract.
+relies on, so the renderer (pull request 3c) and the ingest can be built against the same contract.
 
 ## Sheet definition
 
@@ -24,7 +24,7 @@ problems:
 | `id` | Permanent: `sh-NNNN`, next free number. Never reused |
 | `title` | Printed in the page header |
 | `created` | DD/MM/YYYY |
-| `problems` | Ordered `id@version` references. Every referenced problem must be `verified` at that version |
+| `problems` | Ordered `id@version` references. Every referenced problem must be `verified` at that version (`tools/check.py` enforces it) |
 
 A sheet is never edited after it has been given to the learner; a changed set of problems is a new
 sheet. Rendered PDFs are not committed: the definition and the problem files reproduce them.
