@@ -38,7 +38,12 @@ sheet. Rendered PDFs are not committed: the definition and the problem files rep
 | Problem block | Starts with its label in a fixed form, `[ph-0001@1]`, then the statement |
 | Working space | Below the statement, sized from `time_minutes`; a problem never splits across pages |
 | Answer box | One ruled box per final answer (per part, where the problem has `parts`), labelled with the part, at the foot of the problem block |
+| Assistance row | Under each problem's answer box: `Help:  [ ] none   [ ] hints   [ ] together`, ticked by the learner or the operator when the problem is finished. One row per problem, covering all its parts |
 | Footer | A blank line for the date, written by the learner |
+
+The assistance row exists because assistance cannot be inferred from the writing
+([assessment.md](assessment.md), rule 3). A row left blank, or with more than one tick, is
+recorded as `unknown`.
 
 The printed labels and the QR code are what let the ingest map handwriting to problems without
 guessing. If either is unreadable on a page, the ingest records that page as `unread` for the
@@ -49,9 +54,10 @@ operator to resolve; it never infers which problem an answer belongs to.
 The completed PDF, with the learner's writing on the same pages. The ingest:
 
 1. Reads each page's QR code and problem labels.
-2. Transcribes the working and the answer box per problem.
+2. Transcribes the working and the answer box per problem, and reads the assistance row.
 3. Checks each answer against the problem's `answer` by its kind.
-4. Writes an attempt record per problem in the organisation's private repo, referencing
+4. Writes an attempt record per final answer in the organisation's private repo, with the fields in
+   [assessment.md](assessment.md), referencing
    `sheet-id`, `id@version`, the page and the source file's sha256.
 
 Nothing from a completed sheet is ever committed to this repo.

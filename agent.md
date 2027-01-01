@@ -15,6 +15,7 @@ carries whatever explanation is needed.
 | [docs/curriculum.md](docs/curriculum.md) | What the problems are for: vision, the two pathways, principles, and how to write problems and compose sheets |
 | [docs/problem-format.md](docs/problem-format.md) | The problem file format: front matter, sections, answer kinds, ids and versions |
 | [docs/verification.md](docs/verification.md) | How a problem becomes `verified`: code check, independent solve, review |
+| [docs/assessment.md](docs/assessment.md) | How progress is evidenced and reported: attempt record fields, dimensions, states, the report contract. Records themselves are never kept here |
 | [docs/sheets.md](docs/sheets.md) | The problem sheet format the learner writes on, and what the ingest relies on |
 | `skills/graph.yml` | The skill graph: skills, prerequisites, curriculum links |
 | `problems/<area>/` | One file per problem, `<id>.md`; areas `maths` and `physics` |

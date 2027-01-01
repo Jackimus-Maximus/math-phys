@@ -1,9 +1,9 @@
 # Skill graph - skills problems are written for, and their prerequisites.
 #
-# SKELETON (01/01/2027): a handful of nodes to fix the shape. The real graph - which skills, at
-# which level, in which order - is set with the curriculum manager and the operator, then grown
-# as problems are written. The Australian Curriculum (v9) link is filled per skill when known;
-# never guessed.
+# INITIAL GRAPH (01/01/2027): the skills for the first curriculum cycle, set from the curriculum
+# manager's direction. It is not the multi-year graph; it grows incrementally, cycle by cycle.
+# The Australian Curriculum (v9) link is filled per skill only when checked against the
+# authoritative source; never guessed.
 #
 # Fields:
 #   id             permanent: <area>.<strand>.<skill>, lower case; never reused or renamed
@@ -11,9 +11,11 @@
 #   area           maths | physics
 #   prerequisites  skill ids that must come first; the graph must stay acyclic
 #   ac9            Australian Curriculum v9 content description code, or null
-#   description    one sentence: what a learner who has this skill can do
+#   description    one sentence: what a learner who has this skill can do - observable, so an
+#                  attempt can show it
 
 skills:
+  # ---- maths: number
   - id: ma.num.fractions
     name: Fraction arithmetic
     area: maths
@@ -21,10 +23,39 @@ skills:
     ac9: null
     description: Add, subtract, multiply and divide fractions and mixed numbers, simplifying the result.
 
+  - id: ma.num.signed
+    name: Signed numbers
+    area: maths
+    prerequisites: [ma.num.fractions]
+    ac9: null
+    description: Calculate with negative integers and fractions, including powers and order of operations, and explain the sign of a result.
+
+  - id: ma.num.ratio
+    name: Ratio and rates
+    area: maths
+    prerequisites: [ma.num.fractions]
+    ac9: null
+    description: Simplify ratios, divide quantities in a ratio and work with rates.
+
+  # ---- maths: algebra
+  - id: ma.alg.simplify
+    name: Simplifying expressions
+    area: maths
+    prerequisites: [ma.num.signed]
+    ac9: null
+    description: Expand, collect like terms and factorise out common factors in algebraic expressions, with signs handled correctly.
+
+  - id: ma.alg.structure
+    name: Algebraic structure
+    area: maths
+    prerequisites: [ma.alg.simplify]
+    ac9: null
+    description: Recognise and use structure without being told the transformation - for example rewrite ab - 12a - 12b = 0 as (a - 12)(b - 12) = 144 and find its integer solutions, or spot a symmetry or a common factor that simplifies the problem.
+
   - id: ma.alg.linear1
     name: Linear equations in one variable
     area: maths
-    prerequisites: [ma.num.fractions]
+    prerequisites: [ma.num.fractions, ma.alg.simplify]
     ac9: null
     description: Solve linear equations in one unknown, including those with brackets and fractions.
 
@@ -35,13 +66,21 @@ skills:
     ac9: null
     description: Make any variable the subject of a formula with up to three operations.
 
-  - id: ma.num.ratio
-    name: Ratio and rates
+  - id: ma.alg.model
+    name: Algebraic modelling
     area: maths
-    prerequisites: [ma.num.fractions]
+    prerequisites: [ma.alg.linear1, ma.num.ratio]
     ac9: null
-    description: Simplify ratios, divide quantities in a ratio and work with rates.
+    description: Turn a situation described in words into variables and equations, solve them, and interpret the result in the situation.
 
+  - id: ma.alg.lineargraph
+    name: Linear relationships and graphs
+    area: maths
+    prerequisites: [ma.alg.linear1, ma.num.ratio]
+    ac9: null
+    description: Move between a linear rule, a table and a straight-line graph, and find and interpret gradient and intercept.
+
+  # ---- physics: units and kinematics
   - id: ph.units.convert
     name: SI units and conversions
     area: physics
@@ -56,16 +95,45 @@ skills:
     ac9: null
     description: Use v = d/t and its rearrangements for average speed problems.
 
+  - id: ph.kin.velocity
+    name: Velocity and displacement
+    area: physics
+    prerequisites: [ph.kin.speed, ma.num.signed]
+    ac9: null
+    description: Treat displacement and velocity as signed quantities along a line, and tell them apart from distance and speed in a calculation.
+
+  - id: ph.kin.acceleration
+    name: Acceleration
+    area: physics
+    prerequisites: [ph.kin.velocity]
+    ac9: null
+    description: Calculate acceleration as the rate of change of velocity, with its sign and unit, and use it to find a change in velocity.
+
+  - id: ph.kin.motiongraphs
+    name: Motion graphs
+    area: physics
+    prerequisites: [ph.kin.acceleration, ma.alg.lineargraph]
+    ac9: null
+    description: Read and sketch displacement-time and velocity-time graphs, using gradient for velocity or acceleration and area under a velocity-time graph for displacement.
+
   - id: ph.kin.suvat
     name: Constant acceleration
     area: physics
-    prerequisites: [ph.kin.speed]
+    prerequisites: [ph.kin.motiongraphs, ma.alg.rearrange]
     ac9: null
     description: Use the constant-acceleration equations to find an unknown from three knowns.
+
+  # ---- physics: dynamics
+  - id: ph.dyn.netforce
+    name: Net force along a line
+    area: physics
+    prerequisites: [ma.num.signed]
+    ac9: null
+    description: Combine forces acting along one line into a net force, with direction shown by sign, and state whether the forces are balanced.
 
   - id: ph.dyn.newton2
     name: Newton's second law
     area: physics
-    prerequisites: [ph.kin.suvat]
+    prerequisites: [ph.dyn.netforce, ph.kin.acceleration, ma.alg.rearrange]
     ac9: null
     description: Use F = ma for a single body with one or two forces along a line.
