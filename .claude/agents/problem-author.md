@@ -27,7 +27,10 @@ For each problem:
    `uv run python tools/check.py` until it passes for your problems, and describe the check in
    `## Check`. This is the author's own check; it does not replace verification by a separate
    worker.
-5. Match the stated difficulty to the scale in the format doc, and the skills to `skills/graph.yml`.
+5. Match the stated difficulty to the scale in the format doc, and the skills to `skills/graph.yml`
+   (primary skill first; part `skills` where parts assess different skills). Set `reasoning`,
+   `representation` and `scaffolding` to describe the problem as written; add
+   `## Alternative solutions` where a notably different approach exists.
    If the brief needs a skill the graph does not have, stop and say so; do not add skills.
 
 Never mark a problem verified, never push, and never write anything about the learner - no names,

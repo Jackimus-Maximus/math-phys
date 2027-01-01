@@ -9,7 +9,9 @@ Rules are the ones stated in docs/problem-format.md, docs/verification.md and do
             exist, no cycles
   problems  problems/<area>/<id>.md: front matter fields and types, no unknown keys, id matches
             file and area, skills in the graph, sections Problem, Hints, Solution, Check in order,
-            answer well formed for its kind, and its `check` calculation agrees with its value
+            answer well formed for its kind, and its `check` calculation agrees with its value;
+            optional reasoning, representation and scaffolding from their vocabularies; per-part
+            skills drawn from the problem's skills; optional Alternative solutions section
   sheets    sheets/<id>.yml: fields, id form, every `id@version` exists, is not newer than the
             problem, and is `verified` when it is the current version
 
@@ -34,8 +36,14 @@ STATUSES = {"draft", "verified", "retired"}
 KINDS = {"numeric", "exact", "expression", "set", "explain"}
 REQUIRED = ("id", "version", "title", "area", "skills", "difficulty", "time_minutes", "answer",
             "status", "author", "verified_by", "source")
-ALLOWED = set(REQUIRED)
+OPTIONAL = ("reasoning", "representation", "scaffolding")
+ALLOWED = set(REQUIRED) | set(OPTIONAL)
+REASONING = {"direct_application", "method_selection", "structure_recognition", "model_construction",
+             "generalisation", "justification"}
+REPRESENTATION = {"numeric", "symbolic", "graphical", "tabular", "geometric", "verbal"}
+SCAFFOLDING = {"explicit", "partial", "none"}
 SECTIONS = ["Problem", "Hints", "Solution", "Check"]
+SECTIONS_WITH_ALTERNATIVES = ["Problem", "Hints", "Solution", "Alternative solutions", "Check"]
 SKILL_FIELDS = ("id", "name", "area", "prerequisites", "ac9", "description")
 SKILL_ID = re.compile(r"^(ma|ph)\.[a-z0-9]+\.[a-z0-9]+$")
 PROBLEM_ID = re.compile(r"^(ma|ph)-\d{4}$")
@@ -150,8 +158,9 @@ def equal(a, b):
         return False
 
 
-def check_answer(ans, problem_area, status, report, path, where="answer"):
-    """Validate one answer mapping and run its check. Returns nothing; reports problems."""
+def check_answer(ans, problem_area, status, report, path, where="answer", skills=()):
+    """Validate one answer mapping and run its check. Returns nothing; reports problems.
+    `skills` is the problem's skills list, which a part's own `skills` must be drawn from."""
     if not isinstance(ans, dict):
         report.fail(path, f"{where}: must be a mapping")
         return
@@ -165,7 +174,15 @@ def check_answer(ans, problem_area, status, report, path, where="answer"):
             if not label:
                 report.fail(path, f"{where}: part {i + 1} has no label")
                 continue
-            check_answer(part, problem_area, status, report, path, f"{where} part {label}")
+            part_skills = part.get("skills")
+            if part_skills is not None:
+                if not isinstance(part_skills, list) or not part_skills:
+                    report.fail(path, f"{where} part {label}: skills must be a non-empty list")
+                else:
+                    for s in part_skills:
+                        if s not in skills:
+                            report.fail(path, f"{where} part {label}: skill {s} is not in the problem's skills")
+            check_answer(part, problem_area, status, report, path, f"{where} part {label}", skills)
         return
     kind = ans.get("kind")
     if kind not in KINDS:
@@ -221,9 +238,17 @@ def numeric(ans, area, check, report, path, where):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         report.fail(path, f"{where}: a numeric value must be a number")
         return
+    if "tolerance" in ans and "abs_tolerance" in ans:
+        report.fail(path, f"{where}: give tolerance or abs_tolerance, not both")
+        return
     tolerance = ans.get("tolerance", DEFAULT_TOLERANCE)
     if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not 0 < tolerance < 1:
         report.fail(path, f"{where}: tolerance must be a relative fraction between 0 and 1")
+        return
+    abs_tolerance = ans.get("abs_tolerance")
+    if abs_tolerance is not None and (isinstance(abs_tolerance, bool)
+                                      or not isinstance(abs_tolerance, (int, float)) or abs_tolerance <= 0):
+        report.fail(path, f"{where}: abs_tolerance must be a positive number, in the answer's unit")
         return
     unit = ans.get("unit")
     if area == "physics" and not unit:
@@ -246,8 +271,15 @@ def numeric(ans, area, check, report, path, where):
         got = float(got.to(unit).magnitude)
     else:
         got = float(sympy_parse(check).evalf())
-    scale = abs(got) if got else 1.0
-    if abs(got - value) / scale > tolerance:
+    if abs_tolerance is not None:
+        if abs(got - value) > abs_tolerance:
+            report.fail(path, f"{where}: check {check!r} gives {got:.6g}, value {value} is outside "
+                              f"abs_tolerance {abs_tolerance:g}")
+        return
+    if got == 0 or value == 0:
+        report.fail(path, f"{where}: a relative tolerance is meaningless at zero; give abs_tolerance")
+        return
+    if abs(got - value) / abs(got) > tolerance:
         report.fail(path, f"{where}: check {check!r} gives {got:.6g}, value {value} is outside "
                           f"{tolerance:.2%}")
 
@@ -336,12 +368,32 @@ def check_problems(root, skills, report):
         if source != "original" and not source.startswith("adapted from "):
             report.fail(path, "source must be 'original' or 'adapted from <citation>'")
         headings = re.findall(r"^## (.+?)\s*$", body, re.M)
-        if headings != SECTIONS:
-            report.fail(path, f"sections must be {', '.join(SECTIONS)} in that order (found "
-                              f"{', '.join(headings) or 'none'})")
-        check_answer(fm["answer"], fm["area"], fm["status"], report, path)
+        if headings not in (SECTIONS, SECTIONS_WITH_ALTERNATIVES):
+            report.fail(path, f"sections must be {', '.join(SECTIONS)} in that order, with an optional "
+                              f"Alternative solutions before Check (found {', '.join(headings) or 'none'})")
+        check_metadata(fm, report, path)
+        check_answer(fm["answer"], fm["area"], fm["status"], report, path,
+                     skills=fm["skills"] if isinstance(fm["skills"], list) else ())
         problems[pid] = fm
     return problems
+
+
+def check_metadata(fm, report, path):
+    """The optional classification fields: they describe the problem, never a learner."""
+    for key, vocab in (("reasoning", REASONING), ("representation", REPRESENTATION)):
+        if key not in fm:
+            continue
+        values = fm[key]
+        if not isinstance(values, list) or not values:
+            report.fail(path, f"{key} must be a non-empty list")
+            continue
+        for v in values:
+            if v not in vocab:
+                report.fail(path, f"{key} value {v!r} is not one of {', '.join(sorted(vocab))}")
+        if len(set(map(str, values))) != len(values):
+            report.fail(path, f"{key} lists a value twice")
+    if "scaffolding" in fm and fm["scaffolding"] not in SCAFFOLDING:
+        report.fail(path, f"scaffolding must be one of {', '.join(sorted(SCAFFOLDING))}")
 
 
 # ---------------------------------------------------------------- sheets

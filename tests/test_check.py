@@ -102,6 +102,21 @@ ERRORS = [
     ("verified_without_check", [edit(PHYSICS, status="verified", verified_by="v 01/01/2027",
                                      answer__check=None)], "needs a check"),
     ("check_does_not_parse", [edit(MATHS, answer__check="1/(")], "cannot evaluate"),
+    ("reasoning_unknown_value", [edit(MATHS, reasoning=["guessing"])], "reasoning value"),
+    ("reasoning_not_a_list", [edit(MATHS, reasoning="method_selection")], "reasoning must be"),
+    ("reasoning_repeated", [edit(MATHS, reasoning=["justification", "justification"])], "twice"),
+    ("representation_unknown_value", [edit(MATHS, representation=["musical"])], "representation value"),
+    ("scaffolding_unknown_value", [edit(MATHS, scaffolding="lots")], "scaffolding must be"),
+    ("part_skill_not_in_problem", [edit(MATHS, answer={"parts": [
+        {"label": "a", "skills": ["ph.kin.speed"], "kind": "exact", "value": "1/2", "check": "1/4 + 1/4"}]})],
+     "not in the problem's skills"),
+    ("zero_answer_relative_tolerance", [edit(MATHS, answer={"kind": "numeric", "value": 0,
+                                                            "check": "2 - 2"})], "give abs_tolerance"),
+    ("abs_tolerance_exceeded", [edit(MATHS, answer={"kind": "numeric", "value": 0.02, "abs_tolerance": 0.001,
+                                                    "check": "0"})], "outside abs_tolerance"),
+    ("both_tolerances", [edit(PHYSICS, answer__abs_tolerance=0.1)], "not both"),
+    ("alternatives_after_check", [(PHYSICS, {"body": BODY + "\n## Alternative solutions\n\nA\n"})],
+     "sections must be"),
 ]
 
 
@@ -128,6 +143,14 @@ PASSES = [
     ("explain_with_rubric", [edit(MATHS, answer={"kind": "explain", "rubric": ["states F = ma"]})]),
     ("maths_numeric_no_unit", [edit(MATHS, answer={"kind": "numeric", "value": 0.75,
                                                    "check": "3/4"})]),
+    ("metadata_from_vocabularies", [edit(MATHS, reasoning=["structure_recognition", "method_selection"],
+                                         representation=["symbolic"], scaffolding="none")]),
+    ("part_skills_from_problem", [edit(MATHS, skills=["ma.num.fractions"], answer={"parts": [
+        {"label": "a", "skills": ["ma.num.fractions"], "kind": "exact", "value": "1/2", "check": "1/4 + 1/4"}]})]),
+    ("zero_answer_abs_tolerance", [edit(PHYSICS, answer={"kind": "numeric", "value": 0, "unit": "m/s",
+                                                         "abs_tolerance": 0.01, "check": "5 m/s - 18 km/h"})]),
+    ("alternative_solutions_section", [(PHYSICS, {"body": BODY.replace(
+        "## Check", "## Alternative solutions\n\nA\n\n## Check")})]),
 ]
 
 
