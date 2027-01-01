@@ -15,12 +15,15 @@ them well.
    was not recorded is `unknown`. Neither counts for or against a skill until it is resolved.
 3. **Assistance is recorded, never inferred.** Neither neat handwriting nor a correct answer shows
    that a problem was solved alone; many will be worked together. Assistance comes from the tick
-   row on the sheet ([sheets.md](sheets.md)), or is `unknown`.
+   row on the sheet ([sheets.md](sheets.md)), or is `unknown`. An outcome with `unknown` assistance
+   is still reported as the outcome it was, but it never establishes independent competence.
 4. **Credit goes where the problem says.** A correct answer is evidence for the problem's primary
-   skill, and for a part's own `skills` where the part names them
+   skill - or, where a part names its own `skills`, for those skills instead
    ([problem-format.md](problem-format.md), "Skills"). It is never evidence for every skill listed,
    nor for prerequisites.
-5. **Records are proposed, then approved.** Agents write attempt records and propose skill summaries;
+5. **Assisted is not failed.** A correct outcome with `hints` or `together` is evidence of
+   collaborative learning. It is reported as assisted, never counted as a failure.
+6. **Records are proposed, then approved.** Agents write attempt records and propose skill summaries;
    the operator approves changes to the learner profile.
 
 ## Attempt record
@@ -63,25 +66,36 @@ Each skill is summarised along five dimensions. What counts as evidence for each
 
 | Dimension | Meaning | Evidence |
 |-----------|---------|----------|
-| Fluency | Reliable execution of known techniques | Correct outcomes on problems with `direct_application` reasoning or difficulty 1-2 |
-| Independence | Finding and carrying out an approach without help | Correct outcomes with `assistance: none` on problems with `scaffolding: none`, or with `method_selection` or `structure_recognition` reasoning |
-| Transfer | Using the skill in unfamiliar contexts | Correct outcomes on difficulty 4-5, or with `model_construction` or `generalisation` reasoning |
-| Retention | Recovering the skill after an interval | A correct outcome at least three weeks after the previous evidence for the skill |
+| Fluency | Reliable execution of known techniques | A correct outcome with `assistance: none` on a routine problem (`direct_application` reasoning, or difficulty 1-2) |
+| Independence | Finding and carrying out an approach without help | A correct outcome with `assistance: none` on a problem that demands meaningful method selection, structure recognition or model construction (`method_selection`, `structure_recognition` or `model_construction` reasoning) without relevant scaffolding: `scaffolding: none`, or a partial scaffold that does not give away the step being assessed |
+| Transfer | Using the skill in unfamiliar contexts | Metadata marks a problem as a **candidate**: difficulty 4-5, or `generalisation` or `model_construction` reasoning. A correct unassisted outcome on a candidate counts as transfer only when the context was genuinely unfamiliar given the learner's earlier problems for the skill - a judgement made against the attempt history and recorded with its reason |
+| Retention | Recovering a capability after an interval | A correct unassisted outcome on a **distinct** problem at least three weeks after the capability was previously shown (`emerging` or better) |
 | Justification | Explaining or proving reasoning | `explain` answers judged against their rubric; `justification` reasoning |
 
-Evidence for independence, transfer and retention counts only with `assistance: none`. Assisted
-correct outcomes are reported, but as assisted.
+Fluency, independence, transfer and retention count only outcomes with `assistance: none`. Assisted
+and unknown-assistance outcomes are reported beside them, as what they are.
 
 ### States
 
-Each dimension of each skill is in one state:
+Each dimension of each skill is in exactly one state. A **usable attempt** is one whose outcome is
+neither `unread` nor `not_attempted`, whatever its assistance. An **independent success** is a
+correct outcome that meets the dimension's evidence rule above.
 
-| State | When |
-|-------|------|
-| `not_assessed` | No problem has yet given an opportunity for this dimension |
-| `insufficient_evidence` | Opportunities exist, but fewer than two assessable attempts (or only `unknown` assistance) |
-| `emerging` | At least one independent correct outcome for this dimension |
-| `demonstrated` | Independent correct outcomes on at least two different problems for this dimension |
+Classify by testing the states in this order and taking the first that holds:
+
+| Order | State | When |
+|-------|-------|------|
+| 1 | `demonstrated` | Independent successes on at least two distinct problems |
+| 2 | `emerging` | At least one independent success |
+| 3 | `developing` | At least two usable attempts, none an independent success |
+| 4 | `insufficient_evidence` | Opportunities exist, but fewer than two usable attempts and no independent success |
+| 5 | `not_assessed` | No problem has yet given an opportunity |
+
+- **Parts are not problems.** Two parts of one problem count as one problem towards `demonstrated`.
+- **Evidence, not mastery.** `demonstrated` says the capability has been shown, not that it is
+  mastered. Every state is reported with the counts behind it and a confidence.
+- `developing` holds assisted correct outcomes as well as incorrect ones; the report keeps them
+  apart.
 
 These thresholds are a starting point, and they change when evidence shows they mislead.
 
@@ -105,7 +119,7 @@ how many with `unknown` assistance).
 | Assistance unknown | Correct with `unknown` assistance |
 | Incorrect or incomplete | `incorrect`, `partially_correct`, `incomplete` |
 | Highest independent difficulty | The highest difficulty solved with `assistance: none`, or `none` |
-| Dimensions | The state of each of the five dimensions |
+| Dimensions | The state of each of the five dimensions, with the counts behind it |
 | Recurring errors | Error categories seen more than once |
 | Recency and retention | Date of the latest evidence; any retention evidence |
 | Confidence | `low`, `medium` or `high`, with the reason (volume, assistance known, consistency) |

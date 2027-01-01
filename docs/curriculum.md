@@ -123,7 +123,7 @@ add it under `## Alternative solutions`.
 
 ## Sheets
 
-A sheet has a small number of problems with a deliberate mix: routine consolidation, at least one
+A sheet has five problems by default (four to six) with a deliberate mix: routine consolidation, at least one
 problem that needs independent method selection, and, where it fits, one meaningful extension.
 Not every problem should be hard; consolidation and exploration both have value. The sheet format
 is [sheets.md](sheets.md).
