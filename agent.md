@@ -46,7 +46,9 @@ This repo is public. It holds content only.
 4. **The orchestrator reviews** the verdicts, sets `status: verified` on the problems that passed
    both checks, and opens a pull request. Disagreements go back to the author or to the operator;
    the author's answer does not win by default.
-5. **The operator merges.** Agents never merge.
+5. **The operator merges, or directs an agent to.** An agent merges a pull request only when the
+   operator, in the session, has just told it to merge that pull request by number; otherwise it
+   reports the pull request ready.
 
 ## Working rules
 
