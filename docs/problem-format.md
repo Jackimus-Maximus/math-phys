@@ -57,7 +57,7 @@ $$v = \frac{d}{t} = \frac{18\,000\ \text{m}}{2\,700\ \text{s}} = 6.67\ \text{m/s
 | `area` | yes | `maths` or `physics`; matches the folder |
 | `skills` | yes | Skill ids from `skills/graph.yml`, the main skill first |
 | `difficulty` | yes | 1-5 within its main skill (scale below) |
-| `time_minutes` | yes | Expected time for a learner at that skill's level |
+| `time_minutes` | yes | Approximate time for a learner at that skill's level: a planning and layout figure (working space on sheets), never a deadline shown to the learner |
 | `answer` | yes | The final answer in a form code can check, with its `check` calculation (answer kinds below) |
 | `status` | yes | `draft`, `verified` or `retired` |
 | `author` | yes | The worker definition or person that wrote it |
@@ -66,13 +66,19 @@ $$v = \frac{d}{t} = \frac{18\,000\ \text{m}}{2\,700\ \text{s}} = 6.67\ \text{m/s
 
 ### Difficulty scale
 
+Difficulty measures the reasoning a problem demands, relative to its main skill. Computational
+workload is not difficulty: a long but routine calculation is still level 1 or 2.
+
 | Level | Meaning |
 |-------|---------|
-| 1 | One step, direct use of the skill |
-| 2 | Two or three steps, or one conversion before the main step |
-| 3 | Multi-step within the skill; the method must be chosen |
-| 4 | Combines skills, or sets the skill in an unfamiliar context |
-| 5 | Extension: needs insight beyond the routine method |
+| 1 | Direct application of an indicated technique |
+| 2 | Routine application involving several elementary steps |
+| 3 | Independent selection of a known technique: the method is not signalled |
+| 4 | Transfer into an unfamiliar context, or integration of several skills |
+| 5 | Non-routine insight, structural transformation or creative reasoning |
+
+[curriculum.md](curriculum.md) explains routine and non-routine problems and how scaffolding is
+withdrawn.
 
 ## Answer kinds
 
@@ -121,7 +127,7 @@ In this order, with these headings:
 |---------|-------|
 | `## Problem` | The statement as printed. Self-contained; numbers and units given explicitly; parts labelled (a), (b), (c) |
 | `## Hints` | A numbered ladder, from a nudge to almost the method. Never the answer |
-| `## Solution` | The worked solution, every step shown, ending in the final answer with its unit and rounding |
+| `## Solution` | The worked solution, every step shown, ending in the final answer with its unit and rounding. For a non-routine problem it also explains the key idea - why the approach works - not only the calculations |
 | `## Check` | How the answer was checked: the calculation or symbolic identity, dimensional analysis, and any sanity check (a limit, an order of magnitude) |
 
 Keep theory out of the statement. Where a new idea is needed, the hints and the worked solution

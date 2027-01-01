@@ -12,6 +12,7 @@ carries whatever explanation is needed.
 
 | Path | Holds |
 |------|-------|
+| [docs/curriculum.md](docs/curriculum.md) | What the problems are for: vision, the two pathways, principles, and how to write problems and compose sheets |
 | [docs/problem-format.md](docs/problem-format.md) | The problem file format: front matter, sections, answer kinds, ids and versions |
 | [docs/verification.md](docs/verification.md) | How a problem becomes `verified`: code check, independent solve, review |
 | [docs/sheets.md](docs/sheets.md) | The problem sheet format the learner writes on, and what the ingest relies on |
@@ -35,7 +36,8 @@ This repo is public. It holds content only.
 ## How work flows
 
 1. **The orchestrator briefs a worker** with a goal, the skill ids, the target difficulty and the
-   allowed paths (brief template in the organisation's workspace).
+   allowed paths (brief template in the organisation's workspace), following the curriculum
+   manager's direction and [docs/curriculum.md](docs/curriculum.md).
 2. **`problem-author`** writes problems with status `draft`: statement, hints, worked solution,
    machine-checkable answer.
 3. **`problem-verifier`**, a separate worker, solves each problem from its statement alone, runs

@@ -8,6 +8,7 @@ into printable sheets.
 | Start here | |
 |------------|---|
 | [agent.md](agent.md) | How work is done in this repo, for agents and people |
+| [docs/curriculum.md](docs/curriculum.md) | What the problems are for, and how they are written |
 | [docs/problem-format.md](docs/problem-format.md) | What a problem file looks like |
 | [docs/verification.md](docs/verification.md) | How a problem is checked before use |
 | [docs/sheets.md](docs/sheets.md) | How problems become printable sheets |
