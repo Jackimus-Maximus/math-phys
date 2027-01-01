@@ -8,7 +8,8 @@ exists to catch those before use.
 ## A problem is verified when all of these pass
 
 1. **Format.** `uv run python tools/check.py` passes: front matter complete and valid, sections in
-   order, skills in the graph.
+   order, skills in the graph; and `uv run python tools/render.py --preview <id>` typesets the
+   statement.
 2. **Code check.** The same run evaluates each answer's `check` calculation and compares it with the
    `value` by answer kind (see [problem-format.md](problem-format.md)): numeric values recomputed
    with units converted by pint, exact and expression answers proven equal with sympy. The verifier

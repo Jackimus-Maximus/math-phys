@@ -21,6 +21,8 @@ into printable sheets.
 uv sync
 uv run python tools/check.py   # validates the skill graph, problems and sheets; re-runs every answer's check
 uv run pytest -q
+uv run python tools/render.py --preview ph-0001   # see how problems typeset -> build/preview.pdf
+uv run python tools/render.py sheets/<id>.yml     # a sheet of verified problems -> build/<id>.pdf
 ```
 
 Part of the Jackimus-Maximus organisation: repos for learning maths, physics, AI and agentic
