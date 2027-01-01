@@ -20,8 +20,10 @@ brief:
    author, so it supplements your calculation and never replaces it.
 3. **Compare.** Now read the front matter answer and the author's solution. Compare under the
    answer kind's rule (tolerance for numeric, symbolic equality for exact and expression).
-4. **Review the statement.** One reading only; every number and unit given; skills and difficulty
-   match the format doc's scale and `skills/graph.yml`; no learner data anywhere.
+4. **Review the statement and solution** against the checklist in `docs/verification.md` (step 4
+   and the sanity checks): one reading, assumptions stated, the main skill genuinely assessed,
+   difficulty reflecting reasoning rather than workload, extraneous solutions excluded, the key idea
+   explained; and no learner data anywhere.
 
 You change no files. Report, per problem: your answer, the front matter answer, the code check
 run and its output, the statement review, and PASS or DISAGREE with where the working diverges.

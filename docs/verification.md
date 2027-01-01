@@ -18,8 +18,16 @@ exists to catch those before use.
 3. **Independent solve.** `problem-verifier`, a different worker from the author, solves the problem
    from the `## Problem` section alone, before reading the hints, solution or answer. Its answer
    must agree with the front matter answer under that kind's check.
-4. **Statement review.** The verifier confirms the statement has one reading, gives every number and
-   unit it needs, and matches the stated skills and difficulty.
+4. **Statement review.** The verifier confirms that:
+   - the statement, and any diagram, has one reading and gives every number and unit it needs;
+   - physical assumptions that are not the learner's to choose are stated explicitly (neglect air
+     resistance, the value of $g$);
+   - the problem genuinely assesses its declared main skill (the first in `skills`), not only a
+     skill it touches on the way;
+   - the declared difficulty reflects the reasoning demanded, not the amount of calculation (scale
+     in [problem-format.md](problem-format.md));
+   - the worked solution explains the central idea, and for a non-routine problem why the approach
+     is useful, rather than only listing calculations.
 
 ## When they disagree
 
@@ -31,6 +39,9 @@ exists to catch those before use.
 
 ## Sanity checks worth running
 
+- **Domains and extraneous solutions**: does the working divide by something that could be zero,
+  square both sides, or take a logarithm or square root? Check every solution in the original
+  equation, and that the answer respects the statement's domain (lengths positive, counts whole).
 - **Limits and special cases**: does the formula behave at zero, at large values, when a parameter
   is switched off?
 - **Orders of magnitude**: is a cyclist's speed in m/s single digits? Is a ball's flight time a few
