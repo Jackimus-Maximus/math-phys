@@ -27,7 +27,9 @@ exists to catch those before use.
    - the declared difficulty reflects the reasoning demanded, not the amount of calculation (scale
      in [problem-format.md](problem-format.md));
    - the worked solution explains the central idea, and for a non-routine problem why the approach
-     is useful, rather than only listing calculations.
+     is useful, rather than only listing calculations; any `## Alternative solutions` are correct;
+   - `reasoning`, `representation` and `scaffolding`, where given, describe the problem as written
+     (a problem labelled `structure_recognition` must not signal the structure in its statement).
 
 ## When they disagree
 
@@ -49,6 +51,9 @@ exists to catch those before use.
 - **Units**: does every term in the working carry consistent units?
 - **Rounding**: does the stated answer round the way the solution says, at the stated significant
   figures?
+- **Tolerances**: is the tolerance right for how the answer will be written? An answer at or near
+  zero uses `abs_tolerance` (a relative tolerance is meaningless there; `tools/check.py` refuses a
+  zero answer without one).
 
 ## Recording the outcome
 

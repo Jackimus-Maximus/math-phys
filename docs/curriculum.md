@@ -69,7 +69,8 @@ when checked against the authoritative source. They never set the pace or the ce
 
 A **routine** problem signals its method: the learner recognises the type and applies the known
 technique. A **non-routine** problem does not: the learner has to find the way in - a substitution,
-a factorisation, an invariant, a diagram. Both have a place. A sheet that is all routine builds
+a factorisation, an invariant, a diagram. Both have a place, and the `reasoning` field records which kind of reasoning each
+problem demands. A sheet that is all routine builds
 fluency but not independence; a sheet that is all non-routine discourages. Say in the brief which
 a problem is meant to be, and make the difficulty reflect it (scale in
 [problem-format.md](problem-format.md)).
@@ -92,7 +93,7 @@ explicitly.
 
 Early problems on a skill may be **explicit** (the method is named or the steps are set out) or
 **partial** (a first step or a structure is given). As the skill develops, later problems give
-**none**. Multi-part problems can withdraw scaffolding within the problem: part (a) sets up the idea,
+**none**. The problem's `scaffolding` field records which. Multi-part problems can withdraw scaffolding within the problem: part (a) sets up the idea,
 part (c) needs it used unprompted.
 
 ### New ideas
@@ -117,7 +118,8 @@ earlier skill for this reason.
 
 A solution shows every step, and for a non-routine problem it also explains the key idea: why this
 substitution, why this factorisation, what made it a good way in. A sequence of correct
-calculations without that is not enough.
+calculations without that is not enough. Where a problem has a notably different second approach,
+add it under `## Alternative solutions`.
 
 ## Sheets
 

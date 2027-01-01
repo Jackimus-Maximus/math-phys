@@ -23,7 +23,8 @@ brief:
 4. **Review the statement and solution** against the checklist in `docs/verification.md` (step 4
    and the sanity checks): one reading, assumptions stated, the main skill genuinely assessed,
    difficulty reflecting reasoning rather than workload, extraneous solutions excluded, the key idea
-   explained; and no learner data anywhere.
+   explained, the classification fields true to the problem, tolerances right; and no learner data
+   anywhere.
 
 You change no files. Report, per problem: your answer, the front matter answer, the code check
 run and its output, the statement review, and PASS or DISAGREE with where the working diverges.
