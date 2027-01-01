@@ -14,8 +14,10 @@ brief:
 1. **Solve it blind.** Read only the `## Problem` section, by printing the lines between
    `## Problem` and `## Hints` (for example with `sed -n '/^## Problem/,/^## Hints/p' <file>`).
    Solve it fully and write down your final answer before reading anything else in the file.
-2. **Check by code.** Recompute or prove your answer with sympy or a numeric calculation through
-   Bash, with units checked by dimensional analysis.
+2. **Check by code.** Recompute or prove your own answer with your own sympy or pint calculation
+   through Bash (`uv run python -c ...`), with units checked by dimensional analysis. Then run
+   `uv run python tools/check.py`; it re-runs the author's `check`, which is not independent of the
+   author, so it supplements your calculation and never replaces it.
 3. **Compare.** Now read the front matter answer and the author's solution. Compare under the
    answer kind's rule (tolerance for numeric, symbolic equality for exact and expression).
 4. **Review the statement.** One reading only; every number and unit given; skills and difficulty

@@ -7,12 +7,14 @@ exists to catch those before use.
 
 ## A problem is verified when all of these pass
 
-1. **Format.** Front matter complete and valid; sections present in order (the validator in pull
-   request 3b checks this).
-2. **Code check.** The answer in the front matter is recomputed or proven by code, by answer kind
-   (see [problem-format.md](problem-format.md)): numeric values recomputed from the statement's
-   numbers, exact and expression answers proven equal with sympy, units checked by dimensional
-   analysis. `explain` answers have no code check; their rubric is reviewed instead.
+1. **Format.** `uv run python tools/check.py` passes: front matter complete and valid, sections in
+   order, skills in the graph.
+2. **Code check.** The same run evaluates each answer's `check` calculation and compares it with the
+   `value` by answer kind (see [problem-format.md](problem-format.md)): numeric values recomputed
+   with units converted by pint, exact and expression answers proven equal with sympy. The verifier
+   also writes its own calculation from its blind solve - `tools/check.py` runs the author's
+   `check`, so it cannot by itself catch an author who set up the calculation wrongly. `explain`
+   answers have no code check; their rubric is reviewed instead.
 3. **Independent solve.** `problem-verifier`, a different worker from the author, solves the problem
    from the `## Problem` section alone, before reading the hints, solution or answer. Its answer
    must agree with the front matter answer under that kind's check.
