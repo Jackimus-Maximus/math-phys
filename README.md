@@ -12,6 +12,7 @@ into printable sheets.
 | [docs/problem-format.md](docs/problem-format.md) | What a problem file looks like |
 | [docs/verification.md](docs/verification.md) | How a problem is checked before use |
 | [docs/sheets.md](docs/sheets.md) | How problems become printable sheets |
+| [docs/assessment.md](docs/assessment.md) | How progress is evidenced and reported (methodology only) |
 | [skills/graph.yml](skills/graph.yml) | The skills problems are written for, and their prerequisites |
 
 ## Checks

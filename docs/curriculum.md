@@ -22,7 +22,7 @@ Correct answers matter, but they are not the whole point. Applying a technique w
 different capability from recognising, unprompted, that the technique is useful. Transforming
 $ab - 12a - 12b = 0$ into $(a - 12)(b - 12) = 144$ takes recognition of structure; expanding
 $(a - 12)(b - 12)$ takes only fluency. The problems, their metadata and the assessment methodology
-([assessment.md](assessment.md), to come) are built to tell these apart.
+([assessment.md](assessment.md)) are built to tell these apart.
 
 ## Principles
 
