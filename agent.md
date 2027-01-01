@@ -21,7 +21,7 @@ carries whatever explanation is needed.
 | `problems/<area>/` | One file per problem, `<id>.md`; areas `maths` and `physics` |
 | `sheets/` | Sheet definitions (`<sheet-id>.yml`); rendered PDFs are not committed |
 | `.claude/agents/` | Worker definitions: `problem-author`, `problem-verifier` |
-| `tools/check.py`, `tests/` | The validator and answer checker, and its tests; dependencies in `pyproject.toml` (uv) |
+| `tools/check.py`, `tools/render.py`, `tests/` | The validator and answer checker, the sheet renderer (Typst), and their tests; dependencies in `pyproject.toml` (uv) |
 
 ## Public repo: no learner data, ever
 
@@ -65,5 +65,6 @@ This repo is public. It holds content only.
 
 - Australian English: colour, organise, metre. Dates DD/MM/YYYY.
 - SI units throughout, written with a space: `9.8 m/s^2`, `18 km`. Physics answers state their unit.
-- Mathematics in Markdown uses LaTeX between `$...$` (inline) and `$$...$$` (display).
+- Mathematics in Markdown uses LaTeX between `$...$` (inline) and `$$...$$` (display); it must
+  typeset in the renderer (`tools/render.py --preview <id>`). A literal dollar sign is `\$`.
 - Straight quotes, single hyphens. No emojis.

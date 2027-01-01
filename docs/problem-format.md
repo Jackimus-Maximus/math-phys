@@ -155,6 +155,14 @@ uv run python tools/check.py      # graph, problems, sheets and every check; PAS
 uv run pytest -q                  # the checker's own tests
 ```
 
+## Maths in statements
+
+Statements are Markdown with LaTeX maths between `$...$` and `$$...$$`. The renderer sets the maths
+with the mitex package, which covers common LaTeX notation; an unsupported macro makes the render
+fail rather than print something wrong. Check a problem typesets with
+`uv run python tools/render.py --preview <id>`. Write a literal dollar sign as `\$`. Within a
+statement, lines starting `(a)`, `(i)`, `1.` or `- ` begin on a new line.
+
 ## Sections
 
 In this order, with these headings (`## Alternative solutions` is the only optional one):

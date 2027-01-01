@@ -25,7 +25,8 @@ For each problem:
 4. Put the final answer in the front matter in the right answer kind, with a `check` calculation
    written from the statement's numbers (format doc, "The `check` calculation"). Run
    `uv run python tools/check.py` until it passes for your problems, and describe the check in
-   `## Check`. This is the author's own check; it does not replace verification by a separate
+   `## Check`. Then run `uv run python tools/render.py --preview <ids>` to confirm the statements
+   typeset. This is the author's own check; it does not replace verification by a separate
    worker.
 5. Match the stated difficulty to the scale in the format doc, and the skills to `skills/graph.yml`
    (primary skill first; part `skills` where parts assess different skills). Set `reasoning`,
