@@ -116,6 +116,37 @@ def test_repo_errors_refused(tmp_path):
         render.render_sheet(tmp_path, sheet)
 
 
+# ---------------------------------------------------------------- answer boxes
+
+def explain_problem(kinds, minutes):
+    fm, _ = problem(minutes=minutes)
+    fm["answer"] = {"parts": [{"label": chr(97 + i), "kind": k, **({"rubric": ["r"]} if k == "explain"
+                               else {"value": "1", "check": "1"})} for i, k in enumerate(kinds)]}
+    return fm
+
+
+def test_explain_answer_gets_a_taller_box():
+    fm = explain_problem(["exact", "explain"], minutes=10)
+    assert render.answer_boxes(fm) == [("a", render.ANSWER_BOX_CM), ("b", render.EXPLAIN_BOX_CM)]
+    assert render.answer_boxes(problem()[0]) == [("", render.ANSWER_BOX_CM)]
+
+
+def test_explain_box_comes_out_of_the_working_space():
+    extra = render.EXPLAIN_BOX_CM - render.ANSWER_BOX_CM
+    assert render.work_height(explain_problem(["explain"], minutes=10)) == pytest.approx(12.0 - extra)
+    assert render.work_height(problem(minutes=10)[0]) == pytest.approx(12.0)
+
+
+def test_working_space_keeps_its_minimum():
+    assert render.work_height(explain_problem(["explain", "explain"], minutes=5)) == render.MIN_WORK_CM
+
+
+def test_one_box_per_answer_with_its_height():
+    fm = explain_problem(["exact", "explain"], minutes=10)
+    source = render.document("sh-0001", "T", [(fm, "Explain.", "[ma-0001@1]")], draft=False)
+    assert '(("a", 1.6cm), ("b", 5.0cm),)' in source
+
+
 # ---------------------------------------------------------------- end to end
 
 def test_renders_a_sheet(tmp_path):

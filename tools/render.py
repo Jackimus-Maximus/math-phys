@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MITEX = "@preview/mitex:0.2.7"
 CM_PER_MINUTE = 1.2
 MIN_WORK_CM, MAX_WORK_CM = 4.0, 15.0
+ANSWER_BOX_CM, EXPLAIN_BOX_CM = 1.6, 5.0
 
 
 class RenderError(Exception):
@@ -154,9 +155,21 @@ def answer_labels(fm):
     return [""]
 
 
+def answer_boxes(fm):
+    """[(label, height in cm)] - one box per final answer. An `explain` answer is written in its
+    box, so it gets a taller one."""
+    answer = fm.get("answer") or {}
+    parts = answer.get("parts") or [answer]
+    heights = [EXPLAIN_BOX_CM if p.get("kind") == "explain" else ANSWER_BOX_CM for p in parts]
+    return list(zip(answer_labels(fm), heights))
+
+
 def work_height(fm):
+    """Working space from time_minutes, less the extra height of any explanation boxes (an
+    explanation is written in its box, not above it), and never below the minimum."""
     minutes = fm.get("time_minutes") or 5
-    return max(MIN_WORK_CM, min(MAX_WORK_CM, minutes * CM_PER_MINUTE))
+    extra = sum(h - ANSWER_BOX_CM for _, h in answer_boxes(fm))
+    return max(MIN_WORK_CM, min(MAX_WORK_CM, minutes * CM_PER_MINUTE) - extra)
 
 
 def validate_repo(root, draft):
@@ -219,8 +232,8 @@ PREAMBLE = """#import "{mitex}": mi, mitex
   #v(0.25cm)
   #body
   #v(work)
-  #for a in answers [
-    #rect(width: 100%, height: 1.6cm, inset: 4pt, stroke: 0.7pt)[#text(size: 9pt)[Answer #a]]
+  #for (a, h) in answers [
+    #rect(width: 100%, height: h, inset: 4pt, stroke: 0.7pt)[#text(size: 9pt)[Answer #a]]
     #v(0.1cm)
   ]
   Help: #h(0.5em) #checkbox none #h(1.2em) #checkbox hints #h(1.2em) #checkbox together
@@ -238,7 +251,7 @@ def document(sheet_id, title, problems, draft):
     parts = [PREAMBLE.format(mitex=MITEX, sheet_id=tstr(sheet_id), title=tstr(title),
                              draft="true" if draft else "false")]
     for fm, statement, label in problems:
-        answers = "(" + ", ".join(tstr(a) for a in answer_labels(fm)) + ",)"
+        answers = "(" + ", ".join(f"({tstr(a)}, {h:.1f}cm)" for a, h in answer_boxes(fm)) + ",)"
         parts.append(f"#problem-block({tstr(label)}, {tstr(str(fm['title']))}, {work_height(fm):.1f}cm, "
                      f"{answers})[\n{markdown(statement)}\n]\n")
     return "\n".join(parts)
