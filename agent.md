@@ -20,6 +20,7 @@ carries whatever explanation is needed.
 | `skills/graph.yml` | The skill graph: skills, prerequisites, curriculum links |
 | `problems/<area>/` | One file per problem, `<id>.md`; areas `maths` and `physics` |
 | `sheets/` | Sheet definitions (`<sheet-id>.yml`); rendered PDFs are not committed |
+| `experiments/<id>/` | Review packages for authorship experiments: the brief, confirmed models, candidates shown without their authors, verification results and run telemetry |
 | `.claude/agents/` | Worker definitions: `problem-author`, `problem-verifier` |
 | `tools/check.py`, `tools/render.py`, `tests/` | The validator and answer checker, the sheet renderer (Typst), and their tests; dependencies in `pyproject.toml` (uv) |
 

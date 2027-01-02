@@ -60,6 +60,13 @@ skills:
     ac9: null
     description: Expand, collect like terms and factorise out common factors in algebraic expressions, with signs handled correctly.
 
+  - id: ma.alg.fractions
+    name: Algebraic fractions
+    area: maths
+    prerequisites: [ma.num.fractions, ma.alg.simplify]
+    ac9: null
+    description: Manipulate algebraic fractions using common denominators and valid cancellation, preserving equivalence and applicable restrictions.
+
   - id: ma.alg.structure
     name: Algebraic structure
     area: maths
