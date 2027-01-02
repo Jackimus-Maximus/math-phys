@@ -1,0 +1,16 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer 34 equals the front matter value \"34\" under sympy equality.",
+  "author_check_result": "40 - log(40 / Rational(5, 8), 2) evaluated to 34, equal to the value; check_answer from tools/check.py reported no failure or warning.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must find, unprompted, that 1/a + 1/b is (old size)/(product of new sizes) and that the product cancels, which is recognising and using structure without being told the transformation.",
+  "difficulty_after_review": 5,
+  "blocking_issues": [],
+  "issues": [],
+  "verdict": "PASS"
+}

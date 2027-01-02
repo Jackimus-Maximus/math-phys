@@ -1,0 +1,22 @@
+{
+  "answer": "(a) k = -36; (b) E = 6; (c) since 6 - 2*x = -2*(x - 3), with k = -36 E = (12*x - 36)/(2*(x - 3)) = 12*(x - 3)/(2*(x - 3)) = 6, where cancelling x - 3 is valid for every x except 3 because x - 3 is then non-zero",
+  "code_check": "ran",
+  "code_check_summary": "Sympy gives E = (12*x + k)/(2*(x - 3)) with derivative -(k + 36)/(2*(x - 3)**2), which is identically zero only for k = -36, and E then cancels to 6.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Adding and subtracting fractions with a common denominator",
+    "Expanding, collecting like terms and taking out a common factor, including a negative one",
+    "Signed number arithmetic",
+    "A fraction is undefined when its denominator is zero, and a common factor may be cancelled only when it is non-zero",
+    "Using a letter for a fixed unknown number alongside a variable"
+  ],
+  "skills_exercised": ["ma.alg.fractions", "ma.alg.structure", "ma.alg.simplify"],
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "Combining the fractions is routine once 6 - 2x = -2(x - 3) is seen, but the statement does not signal the method and the solver must decide what being constant requires of the combined fraction. It sits at the upper end of 3, as that condition may be unfamiliar to some learners.",
+  "alternative_approaches": [
+    "Substitute two permitted values of x, such as 0 and 1, and equate the results to get k = -36 and E = 6; this does not prove constancy, so (c) still needs algebra",
+    "Write E = 6 + (k + 36)/(2*(x - 3)), which is constant only when k = -36",
+    "Require the factor x - 3 to cancel, so 12*x + k must be zero at x = 3, giving k = -36"
+  ],
+  "method_revealed_by_statement": false
+}

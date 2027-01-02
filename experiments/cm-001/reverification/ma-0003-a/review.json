@@ -1,0 +1,18 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "Parts (a) -36 and (b) 6 are symbolically equal to the author's values, and my blind explanation for (c) earns all three rubric points.",
+  "author_check_result": "Part a gives -36 and part b gives 6, both equal to the stated values; check_answer in tools/check.py also accepts them with no errors. Part c is explain and has no check.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": true,
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The problem needs a common denominator with a sign change, a valid cancellation and the restriction x != 3, which is what ma.alg.fractions describes. Parts (a) and (b) can be found by substituting two values, but (c) needs a general argument from the expression.",
+  "difficulty_after_review": 3,
+  "blocking_issues": [],
+  "issues": [
+    "Parts (a) and (b) count towards ma.alg.fractions even when found by substituting two values of x, which shows little algebraic-fraction work; the marker should read the working, and (c) is the secure evidence for the skill."
+  ],
+  "verdict": "PASS"
+}

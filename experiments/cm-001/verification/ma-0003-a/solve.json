@@ -1,0 +1,21 @@
+{
+  "answer": "(-36, 6)",
+  "code_check": "ran",
+  "code_check_summary": "SymPy found the unique k = -36 by differentiating, verified that E is identically 6 on the original domain, and confirmed that x = 3 is the only excluded value.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Arithmetic with signed fractions, including subtracting a fraction with a negative denominator",
+    "Factoring a constant from a linear expression and collecting like terms",
+    "Solving a linear equation in one unknown",
+    "Understanding that a constant expression takes the same value at any two permitted inputs"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The proof uses a common denominator to combine algebraic fractions and cancels a common factor only where it is nonzero. This is the manipulation and preservation of restrictions described by ma.alg.fractions.",
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "The algebra is elementary once the solver chooses how to use constancy. The solver must independently identify a way to find k and justify equality throughout the permitted domain.",
+  "alternative_approaches": [
+    "Clear the denominators against an unknown constant and compare coefficients.",
+    "Equate the values at x = 0 and x = 6 to determine k, then substitute and simplify to prove the identity on the permitted domain."
+  ],
+  "method_revealed_by_statement": false
+}

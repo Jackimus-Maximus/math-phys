@@ -1,0 +1,22 @@
+{
+  "answer": "65/2",
+  "code_check": "ran",
+  "code_check_summary": "Sympy proved x^2/(x+1) + (1/x)^2/((1/x)+1) = x + 1/x - 1, and direct summation over 32 exact fifteen-number lists meeting every condition gave 65/2 each time.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Reciprocals, and that 1 is its own reciprocal",
+    "Adding and simplifying algebraic fractions, including a fraction within a fraction",
+    "Either factorising x^3 + 1 (or an equivalent division), or rewriting x^2/(x+1) as x - 1 + 1/(x+1)",
+    "A sum does not depend on the order of its terms"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solution depends on seeing, without being told, that the reciprocal symmetry of the list can be applied to the sum of x^2/(x+1) so that paired terms simplify. Algebraic fractions are needed too, but only to carry out that idea.",
+  "proposed_difficulty": 4,
+  "difficulty_rationale": "The solver must transfer a given symmetry of the list to an unfamiliar expression and integrate it with algebraic fractions. It is close to 5, but the prominent reciprocal condition points towards trying 1/x and the remaining algebra is short.",
+  "alternative_approaches": [
+    "Write x^2/(x+1) = x - 1 + 1/(x+1), then use 1/(x+1) + 1/(1/x+1) = 1 to show the sum of 1/(x+1) is 15/2, giving 40 - 15 + 15/2",
+    "Split the list into explicit pairs {t, 1/t} plus leftover 1s: each pair contributes its sum minus 1 and each 1 contributes 1/2, giving 40 - 15/2",
+    "Special case only, not a proof: thirteen 1s with t + 1/t = 27 gives 13/2 + 26 = 65/2"
+  ],
+  "method_revealed_by_statement": false
+}

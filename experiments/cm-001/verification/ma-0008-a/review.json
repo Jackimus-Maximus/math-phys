@@ -1,0 +1,13 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer 640 equals the front matter value 640 (symbolic difference 0). Both workings subtract the minimum sum of opposite products, 110, from 750.",
+  "author_check_result": "Evaluated with sympy, the check gives 640, equal to the value.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "difficulty_after_review": 5,
+  "issues": [],
+  "verdict": "PASS"
+}

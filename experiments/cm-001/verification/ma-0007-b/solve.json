@@ -1,0 +1,20 @@
+{
+  "answer": "65/2",
+  "code_check": "ran",
+  "code_check_summary": "SymPy constructed three different admissible lists and evaluated the original expression exactly to 65/2 in each case.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Reciprocals and the self-reciprocal value 1",
+    "Rewriting and simplifying algebraic fractions",
+    "Adding terms and recognizing that rearranging a list preserves its sum",
+    "Exact fraction arithmetic"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must connect the reciprocal symmetry to the algebraic expression and find a transformation that uses it. The statement leaves that transformation to the solver.",
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "The solver independently selects a familiar symmetry technique. Once selected, it leads to elementary fraction manipulation and arithmetic.",
+  "alternative_approaches": [
+    "Pair each occurrence of x other than 1 with an occurrence of 1/x, simplify the pair's contribution to x + 1/x - 1, and count each 1 separately at 1/2."
+  ],
+  "method_revealed_by_statement": false
+}

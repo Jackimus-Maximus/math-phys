@@ -1,0 +1,27 @@
+{
+  "answer": "34",
+  "code_check": "ran",
+  "code_check_summary": "An exhaustive search of all 37338 reachable states from 40 counters found exactly one end state with product 5/8 (28 ones and 6 twos, 34 piles) and confirmed product = 40/(product of pile sizes) in every state.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Adding two unit fractions: 1/a + 1/b = (a+b)/(ab)",
+    "Multiplying fractions and cancelling common factors across a long product",
+    "Recognising powers of 2 (2^6 = 64)",
+    "Counting counters: the total stays 40 across all piles"
+  ],
+  "skills_exercised": [
+    "ma.alg.structure",
+    "ma.alg.fractions",
+    "ma.num.fractions",
+    "ma.alg.model"
+  ],
+  "proposed_difficulty": 5,
+  "difficulty_rationale": "The solver must see unprompted that each number is (parent size)/(product of child sizes), so the whole product collapses to 40/(product of final sizes) whatever choices were made. This is a non-routine structural insight, although the calculation after it is very short.",
+  "alternative_approaches": [
+    "Invariant: (product so far) x (product of current pile sizes) stays equal to 40",
+    "Strong induction on pile size: fully splitting n gives product n/(product of final sizes)",
+    "Experiment with small starting piles, conjecture the formula, then prove it",
+    "Pick one convenient splitting order (peel off single counters) and telescope; gives the value but does not show it is independent of the choices"
+  ],
+  "method_revealed_by_statement": false
+}

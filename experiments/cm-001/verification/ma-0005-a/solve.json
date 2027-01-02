@@ -1,0 +1,22 @@
+{
+  "answer": "(a) Line 5 is the only incorrect line. Adding 2*x makes a number larger only when x > 0. At x = -1, A = 13 and B = 15, so A < B. (b) A < B for x < 0, A = B for x = 0, and A > B for x > 0, because A - B = 2*x has the same sign as x.",
+  "code_check": "ran",
+  "code_check_summary": "SymPy confirmed the simplifications, solved all three comparisons over the reals and checked the values at x = -1, 0 and 1 from the original expressions.",
+  "ambiguity_or_domain_issues": [
+    "The phrase 'any number' leaves the real-number domain implicit. The usual comparisons are undefined for non-real complex inputs."
+  ],
+  "prerequisite_knowledge": [
+    "Signed arithmetic and the signs of positive, zero and negative numbers",
+    "The distributive law, collecting like terms and subtracting a bracketed expression",
+    "Substituting a value into an algebraic expression and adding the same quantity to both sides of an equation",
+    "Comparing two real numbers using the sign of their difference and using one counterexample to disprove a universal claim"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "Part (a) explicitly requires working that verifies expansion, collection of like terms and subtraction with signs. The displayed algebra guides those checks, while the comparison also requires reasoning about the sign of the simplified difference.",
+  "proposed_difficulty": 2,
+  "difficulty_rationale": "The displayed method leads through several elementary algebra checks. The solver must also supply a counterexample and justify the three routine sign cases.",
+  "alternative_approaches": [
+    "Subtract the original expressions directly and combine the two terms with multiplier -2 before expanding the remaining brackets. This gives 2*x without separately simplifying A and B for the comparison."
+  ],
+  "method_revealed_by_statement": true
+}

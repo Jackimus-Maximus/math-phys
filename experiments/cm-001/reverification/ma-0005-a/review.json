@@ -1,0 +1,22 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind solve reaches the same results (A = 3x + 16, B = x + 16, A - B = 2x; coefficient claim true, rule and conclusion false; A <, =, > B for x <, =, > 0) and earns all nine rubric points.",
+  "author_check_result": "Not run: both parts are explain answers with no check calculation. The facts in the Check section and the alternative solution were recomputed with sympy and all agree.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": true,
+  "primary_skill_assessed": "partly",
+  "primary_skill_reason": "Expanding and collecting with negative multipliers is required, but it is the routine part; most of the demand and most rubric points concern zero and negative values and the sign of 2x, which is closer to ma.num.signed.",
+  "difficulty_after_review": 3,
+  "blocking_issues": [],
+  "issues": [
+    "Part (a) lists only ma.alg.simplify, but rubric points 2-5 are about testing values and reasoning about negative numbers; a learner who simplifies correctly but accepts the rule would be recorded as failing at simplifying. Recommend adding ma.num.signed to part (a).",
+    "Declared difficulty 2; I judge 3, because part (b) needs an unsignalled choice of method (sign of A - B) and a general justification over all reals.",
+    "The solution explains why the general rule fails only through the sign of x and does not say that this relies on the constants being equal; the rule can also fail for positive x (3x against x + 16 at x = 1), and rubric point a5 accepts constant terms as a reason.",
+    "Rubric point a5's example 'the comparison depends on the value of x' could be earned by a bare 'it depends on x'; tighten it to require the sign of x or the constant terms.",
+    "Hint 1's 'a true claim can be followed by a false one' partly signals the pattern of verdicts."
+  ],
+  "verdict": "PASS"
+}

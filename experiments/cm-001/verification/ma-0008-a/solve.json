@@ -1,0 +1,21 @@
+{
+  "answer": "640",
+  "code_check": "ran",
+  "code_check_summary": "An exhaustive search of all 2880 alternating arrangements with card 1 fixed, scored directly from the statement's rule, gives a maximum of 640, attained exactly when every opposite pair adds to 11.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Odd and even numbers, and positions round a circle",
+    "Expanding a product of two sums: the sum of all products xy equals (sum of x)(sum of y)",
+    "Finding the pairing that minimises a sum of products, by an exchange argument or by using squares"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The decisive step is to recognise, unprompted, that the 20 scoring products are all the odd-even products except the opposite ones, so the total is (1+3+5+7+9)(2+4+6+8+10) minus five products. The minimum-pairing argument that follows is a second idea not named in the skill's description.",
+  "proposed_difficulty": 5,
+  "difficulty_rationale": "The solver must find a non-routine restructuring (count the missing opposite pairs and factorise the full sum) with no signal from the statement, then justify a minimum pairing. The arithmetic is light.",
+  "alternative_approaches": [
+    "Minimise the opposite products by an exchange argument: swapping to put larger odd cards opposite smaller even cards reduces the sum by (b - a)(d - c).",
+    "Minimise the opposite products through squares: the sum of (x + y)^2 is 385 + 2*(sum of xy), and is least when every opposite pair adds to 11.",
+    "Group by odd card: each odd card x contributes x*(30 - y), where y is the even card opposite."
+  ],
+  "method_revealed_by_statement": false
+}

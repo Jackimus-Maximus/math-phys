@@ -1,0 +1,19 @@
+{
+  "answer": "34",
+  "code_check": "ran",
+  "code_check_summary": "An exhaustive search of legal splits using exact rational arithmetic found that the only terminal configuration with product 5/8 has 28 singleton piles and 6 two-counter piles, for a total of 34.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Add and multiply fractions and cancel common nonzero factors.",
+    "Evaluate small powers of 2 and recognise that they strictly increase.",
+    "Use conservation of the total number of counters to count the singletons."
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must recognise the unprompted rewrite of each reciprocal sum as a ratio of successive pile-size products and use telescoping to simplify the full product.",
+  "proposed_difficulty": 5,
+  "difficulty_rationale": "The main demand is the non-routine insight that each local split factor can be written as the ratio of two whole-configuration products. Once that structure is recognised, the calculation is elementary.",
+  "alternative_approaches": [
+    "Induct on the splits of a single pile, combining the products for its two child piles to get the starting size divided by the product of its final descendant sizes."
+  ],
+  "method_revealed_by_statement": false
+}

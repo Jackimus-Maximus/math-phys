@@ -1,0 +1,20 @@
+{
+  "answer": "640",
+  "code_check": "ran",
+  "code_check_summary": "Direct scoring of all 2880 alternating orders with card 1 fixed gave a maximum of 640 in 24 orders.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Odd and even numbers and how parity alternates around a circle",
+    "Counting steps and intervening positions in a circular order",
+    "Integer arithmetic and the distributive law, including factoring a difference of products",
+    "The product of two positive differences is positive"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must recognise that the scoring pairs form all odd-even pairs except the five opposite pairs. Factoring the full sum and the change under a swap uses the unprompted symmetry and algebraic structure described in ma.alg.structure.",
+  "proposed_difficulty": 5,
+  "difficulty_rationale": "The key insight is to turn a maximum over 20 interacting products into a minimum over five omitted products. The solver must then prove which pairing is optimal and show that an alternating circle realises it.",
+  "alternative_approaches": [
+    "Bound the sum of opposite products by expanding the sum of squared deviations of the five opposite pair sums from 11."
+  ],
+  "method_revealed_by_statement": false
+}

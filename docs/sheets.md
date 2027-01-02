@@ -37,7 +37,7 @@ sheet. Rendered PDFs are not committed: the definition and the problem files rep
 | Header on every page | Sheet id, title, `page n of m`, and a QR code encoding `<sheet-id>/<n>` |
 | Problem block | Starts with its label in a fixed form, `[ph-0001@1]`, then the statement |
 | Working space | Below the statement, sized from `time_minutes`; a problem never splits across pages |
-| Answer box | One ruled box per final answer (per part, where the problem has `parts`), labelled with the part, at the foot of the problem block |
+| Answer box | One ruled box per final answer (per part, where the problem has `parts`), labelled with the part, at the foot of the problem block. The box for an `explain` answer is taller (5 cm against 1.6 cm), since the explanation is written in it |
 | Assistance row | Under each problem's answer box: `Help:  [ ] none   [ ] hints   [ ] together`, ticked by the learner or the operator when the problem is finished. One row per problem, covering all its parts |
 | Footer | A blank line for the date, written by the learner |
 
@@ -62,8 +62,9 @@ uv run python tools/render.py --preview ph-0001 ma-0002     # any problems -> bu
   cannot be rebuilt from the working tree.
 - A PDF marked DRAFT is never given to the learner. `--preview` exists so authors and the operator
   can see how problems typeset without using a permanent sheet id.
-- Working space is `time_minutes` x 1.2 cm, between 4 and 15 cm. A problem block never splits
-  across pages, so a page may end with space to spare.
+- Working space is `time_minutes` x 1.2 cm, between 4 and 15 cm, less the extra height of any
+  `explain` answer boxes and never below 4 cm. A problem block never splits across pages, so a
+  page may end with space to spare.
 - Each page's QR code encodes `<sheet-id>/<page>`.
 - Output goes to `build/`, which is not committed. The sheet definition and the problem files
   reproduce any PDF.

@@ -1,0 +1,22 @@
+{
+  "answer": "y - 1",
+  "code_check": "ran",
+  "code_check_summary": "Sympy expanded the original expression to y - 1 with a difference of exactly 0, and direct evaluation agreed at all integer points with x and y from -20 to 20.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Arithmetic with negative integers",
+    "The distributive law",
+    "Subtracting a bracket changes the sign of every term in it",
+    "Nested brackets and order of operations, with square brackets as grouping",
+    "Collecting like terms in two variables and constants"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The whole task is expanding brackets and collecting like terms, and correct signs through the nested subtraction decide the answer. It does not exercise the common-factor part of the skill's description.",
+  "proposed_difficulty": 2,
+  "difficulty_rationale": "A routine expand-and-collect task with several elementary steps, including a nested bracket and two subtracted brackets. The technique is clear from the form of the expression, so no method selection or insight is needed.",
+  "alternative_approaches": [
+    "Remove all brackets in one pass by distributing the outer minus sign first, then collect like terms",
+    "Collect the coefficients of x, y and the constant separately"
+  ],
+  "method_revealed_by_statement": true
+}

@@ -1,0 +1,21 @@
+{
+  "answer": "(a) k = -36. (b) E = 6. (c) For x != 3, the original terms combine to (12*x - 36)/(2*(x - 3)) = 6 because the factor x - 3 is nonzero.",
+  "code_check": "ran",
+  "code_check_summary": "SymPy found k = -36 by setting the derivative at x = 0 to zero, evaluated E there as 6, verified the resulting rational identity, and confirmed that the original denominators exclude only x = 3.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Signed fraction arithmetic and the common-denominator rule.",
+    "Factoring out a common factor and collecting like terms in linear expressions.",
+    "Solving a one-step linear equation and recognizing that division by zero is undefined."
+  ],
+  "skills_exercised": [
+    "ma.alg.fractions",
+    "ma.alg.structure"
+  ],
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "The solver must independently choose how to combine the algebraic fractions and use their structure to impose constancy. The arithmetic and algebra are elementary once that method is chosen.",
+  "alternative_approaches": [
+    "Introduce a constant C, clear the common denominator, and match coefficients of the resulting linear polynomial identity."
+  ],
+  "method_revealed_by_statement": false
+}

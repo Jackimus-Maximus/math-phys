@@ -1,0 +1,22 @@
+{
+  "answer": "(a) A = 3*x + 16 and B = x + 16. The coefficient claim is true because 3 > 1. Both the general rule and its conclusion about A and B are false. At x = -1, A = 13 < 15 = B. A coefficient gives the change per unit of x. The value also depends on the constant term and on x, and here the larger coefficient produces a more negative term when x < 0.\n(b) A < B for x < 0, A = B = 16 for x = 0, and A > B for x > 0, because A - B = 2*x has the same sign as x.",
+  "code_check": "ran",
+  "code_check_summary": "SymPy expanded the original expressions, checked their coefficients and the counterexample at x = -1, and independently solved the three comparisons over the reals.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Signed arithmetic, substitution and the distributive law",
+    "Meaning of a coefficient and a constant term, and how to collect like terms",
+    "How the sign of a difference determines the order of two real numbers",
+    "How a counterexample refutes a universal claim"
+  ],
+  "skills_exercised": [
+    "ma.alg.simplify",
+    "ma.alg.structure"
+  ],
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "The statement cues expansion and collection of like terms. A solver must independently choose how to use the simplified forms to justify the comparison over all real x, for example by comparing the sign of the difference after the equal constants cancel.",
+  "alternative_approaches": [
+    "Graph the two lines through (0, 16) and use their gradients, 3 and 1, to establish their order to the left and right of the intersection."
+  ],
+  "method_revealed_by_statement": false
+}

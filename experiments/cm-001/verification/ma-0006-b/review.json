@@ -1,0 +1,13 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer and the author's exact answer are both 34. SymPy simplifies their difference to zero.",
+  "author_check_result": "34",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "difficulty_after_review": 5,
+  "issues": [],
+  "verdict": "PASS"
+}

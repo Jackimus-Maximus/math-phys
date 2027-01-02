@@ -1,0 +1,25 @@
+{
+  "answer": "x = -7/2",
+  "code_check": "ran",
+  "code_check_summary": "sympy's solveset over the reals gives {-7/2}; substitution gives -8/3 on both sides, and x = 3 and x = -2 leave the equation undefined.",
+  "ambiguity_or_domain_issues": [
+    "x = 3 and x = -2 are excluded; clearing denominators gives (x - 3)(2x + 7) = 0, so x = 3 is an extraneous root that must be rejected. The statement handles this correctly by requiring both sides to be defined, so it is not ambiguous."
+  ],
+  "prerequisite_knowledge": [
+    "Fraction arithmetic with common denominators",
+    "Expanding brackets and collecting like terms with signs",
+    "A fraction is undefined when its denominator is zero",
+    "Solving a linear equation",
+    "Factorising or solving a non-monic quadratic (2x^2 + x - 21 or 2x^2 + 5x - 33) on the usual routes; no skill in skills/graph.yml covers this",
+    "The zero-product property, if denominators are cleared"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solution rests on a common denominator and on keeping the restriction x != 3 through clearing or cancelling, which is what the skill describes. The usual routes also need a quadratic factorised, which lies outside that description.",
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "No method is named, and the solver must choose how to combine or clear the fractions and then reject a root that the algebra produces. The technique itself is standard and the domain wording prompts the check, so it does not reach level 4.",
+  "alternative_approaches": [
+    "Combine the left side over (x - 3)(x + 2), factorise the numerator as (x - 3)(2x + 11), cancel to (2x + 11)/(x + 2) for x != 3, then solve 2x + 11 = 4",
+    "Write 35/((x - 3)(x + 2)) as 7/(x - 3) - 7/(x + 2), so the left side becomes 2 + 7/(x + 2) and the equation reduces to 2 = -3/(x + 2), with no quadratic"
+  ],
+  "method_revealed_by_statement": false
+}

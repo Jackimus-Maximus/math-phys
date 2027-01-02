@@ -1,0 +1,1692 @@
+# CM-001 execution telemetry and the model-to-candidate mapping.
+# Read review.md first: this file names the authors.
+experiment: cm-001
+date: 02/01/2027
+notes:
+- One record per CLI invocation. A verifier task has two records, solve then review, in one session.
+- wall_seconds is the harness's clock around the invocation. cli_duration_ms is the CLI's own figure where it gives
+  one.
+- Token fields are the CLI's, unaltered; the two providers count and name them differently, so they are not comparable
+  across providers without care.
+- 'effective_effort: the Codex session record states it; Claude''s structured output does not, so it is ''not observable''.'
+- repo_commit is the commit every worker's worktree was created from. The candidates as written are in 288bcec.
+- No run failed, none was retried, and no model or effort was substituted, in either round.
+- 'Round 2 is the work after the curriculum manager''s review: one revision each of ma-0003, ma-0005 and ma-0006
+  by the model that wrote it, in a new session, and two reverifications of each with the version 2 verifier prompts.
+  Revision worktrees were created from 288bcec (the candidates as written); reverification worktrees from 3acc298
+  (no candidates).'
+- ma-0007 and ma-0009 had their declared difficulty changed from 5 to 4 by the orchestrator on the curriculum manager's
+  ruling; that is not a model run and is not counted as a revision.
+- 'Round 3 follows the curriculum manager''s final review. The changes to ma-0005 and the marking note in ma-0003
+  were made by the orchestrator (claude-fable-5-2, in its own session, not a headless run: no telemetry record),
+  and count as revision 2 of ma-0005 and revision 2 of ma-0003. Two recheck runs then reviewed ma-0005 with the
+  whole file in view; its statement was unchanged, so no blind solve was repeated.'
+- 'After the curriculum manager''s final disposition the orchestrator removed ma.num.signed from part (a) of ma-0005
+  and added a marking note: revision 3 of ma-0005, metadata only, with no model run and no recheck, as the disposition
+  directs.'
+id_assignment:
+  method: random within Q3 and within Q5; fixed for Q1, Q2, Q4
+  seed: 2059186836
+authors:
+  ma-0001:
+    slot: Q1
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0002:
+    slot: Q2
+    model: gpt-6.2-sol
+    effort: high
+  ma-0003:
+    slot: Q3
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0004:
+    slot: Q3
+    model: gpt-6.2-sol
+    effort: high
+  ma-0005:
+    slot: Q4
+    model: claude-opus-5-6
+    effort: high
+  ma-0006:
+    slot: Q5
+    model: claude-opus-5-6
+    effort: high
+  ma-0007:
+    slot: Q5
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0008:
+    slot: Q5
+    model: gpt-6.2-sol
+    effort: high
+  ma-0009:
+    slot: Q5
+    model: gpt-6.3-astra
+    effort: high
+verifiers:
+  ma-0001-a:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0002-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0003-a:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0004-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0005-a:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0006-a:
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0006-b:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0007-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0007-b:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0008-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0008-b:
+    model: gpt-6.3-astra
+    effort: high
+  ma-0009-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0009-b:
+    model: gpt-6.2-sol
+    effort: high
+runs:
+- experiment: cm-001
+  task: author-ma-0001
+  stage: author
+  role: author
+  slot: Q1
+  candidate: ma-0001
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-q1.md
+  prompt_sha256: d03a8f4f2b83de91d93ac28ed48150683f6c4cb478d50cb3f0c9d5ca2efd56d2
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 33.5
+  cli_duration_ms: 33019
+  turns: 8
+  tokens:
+    input: 12
+    cache_read: 187651
+    cache_write: 29858
+    output: 4106
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0001: READY ma-0001'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0002
+  stage: author
+  role: author
+  slot: Q2
+  candidate: ma-0002
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/author-q2.md
+  prompt_sha256: 9644957687bc204378c2eb2ee1ef05dd452916981c197277da7109c6934a6b01
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 48.4
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 178655
+    cache_read: 162110
+    output: 1722
+    reasoning_output: 411
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0002: READY ma-0002'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0003
+  stage: author
+  role: author
+  slot: Q3
+  candidate: ma-0003
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-q3.md
+  prompt_sha256: fd7719681013756076db9ef29725832496dcf30595ec3742f95788cd12551953
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 76.3
+  cli_duration_ms: 75738
+  turns: 10
+  tokens:
+    input: 12
+    cache_read: 196804
+    cache_write: 38117
+    output: 10741
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 2
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0003: READY ma-0003'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0004
+  stage: author
+  role: author
+  slot: Q3
+  candidate: ma-0004
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/author-q3.md
+  prompt_sha256: 683968b6dab6203338c204b0fb88a5a10cad9c5163f251dbf5d714e0fc2d9a69
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 97.5
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 188890
+    cache_read: 169989
+    output: 4092
+    reasoning_output: 2201
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0004: READY ma-0004'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0005
+  stage: author
+  role: author
+  slot: Q4
+  candidate: ma-0005
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-q4.md
+  prompt_sha256: f3a48ef9cc6c4182526133453abdfad25a619ffc8f5aef575af7056bc2e2f10e
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 87.2
+  cli_duration_ms: 86529
+  turns: 10
+  tokens:
+    input: 14
+    cache_read: 296229
+    cache_write: 48548
+    output: 9349
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 3
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0005: READY ma-0005'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0006
+  stage: author
+  role: author
+  slot: Q5
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-q5.md
+  prompt_sha256: 8400023631f31520390bdc5182908162aaa54debd337bee35b389a3b2a4ae5dd
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 66.9
+  cli_duration_ms: 66187
+  turns: 6
+  tokens:
+    input: 8
+    cache_read: 98240
+    cache_write: 26956
+    output: 6907
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 1
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0006: READY ma-0006'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0007
+  stage: author
+  role: author
+  slot: Q5
+  candidate: ma-0007
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-q5.md
+  prompt_sha256: 45df6c73458fad8ca5eea13e8d3db427be2b3c00bacefb8a4a2439fddadd75e9
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 118.4
+  cli_duration_ms: 117679
+  turns: 6
+  tokens:
+    input: 8
+    cache_read: 110717
+    cache_write: 33945
+    output: 16301
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0007: READY ma-0007'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0008
+  stage: author
+  role: author
+  slot: Q5
+  candidate: ma-0008
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/author-q5.md
+  prompt_sha256: 01ec5afa36278860ff67e2ec782dbef2db2aba6a8f1968bc8e38ef7431dfa9da
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 144.1
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 256536
+    cache_read: 233980
+    output: 5084
+    reasoning_output: 2607
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0008: READY ma-0008'
+  round: 1
+- experiment: cm-001
+  task: author-ma-0009
+  stage: author
+  role: author
+  slot: Q5
+  candidate: ma-0009
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.3-astra
+  actual_model: gpt-6.3-astra
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/author-q5.md
+  prompt_sha256: 6e16831f6b6afe88e9d7205270598a0d74f5e1a15559ce6f24e582417b408737
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:26:31+00:00'
+  wall_seconds: 72.6
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 173436
+    cache_read: 154675
+    output: 2510
+    reasoning_output: 687
+  exit: 0
+  failed: false
+  fallback: none
+  revisions: 0
+  file_written: true
+  changes_outside_allowed_path: []
+  result: 'author-ma-0009: READY ma-0009'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0001-a
+  stage: solve
+  role: verifier
+  slot: Q1
+  candidate: ma-0001
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 14a6b3409f5c81dd9bb334c6b09249c59626e43592c14e71bb03f0baf242ab47
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 54.0
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 106770
+    cache_read: 95450
+    output: 2124
+    reasoning_output: 709
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0001-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0001-a
+  stage: review
+  role: verifier
+  slot: Q1
+  candidate: ma-0001
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: 24199cfb17936bdbc4a42fad64b1d53e243a425ca754700380d5aabe893142ff
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 56.5
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 264459
+    cache_read: 244320
+    output: 4077
+    reasoning_output: 1035
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0002-a
+  stage: solve
+  role: verifier
+  slot: Q2
+  candidate: ma-0002
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 4eb07a999a8ec837661b6b37cc75ea2df27d4c236e9006df57675684d1713d00
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 22.9
+  cli_duration_ms: 22211
+  turns: 8
+  tokens:
+    input: 6
+    cache_read: 61147
+    cache_write: 15948
+    output: 2652
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0002-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0002-a
+  stage: review
+  role: verifier
+  slot: Q2
+  candidate: ma-0002
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: 9d746e46187d5b56cf1467480de612dc12d270eff2803dff74de09cdabdd8461
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 26.2
+  cli_duration_ms: 25589
+  turns: 5
+  tokens:
+    input: 8
+    cache_read: 94148
+    cache_write: 4220
+    output: 2521
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0003-a
+  stage: solve
+  role: verifier
+  slot: Q3
+  candidate: ma-0003
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: c2d85f42e6c548a767fcc52ee4b81d66476bcedfc70e78b89aad306d3ba10784
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 54.1
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 104336
+    cache_read: 92687
+    output: 2122
+    reasoning_output: 258
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0003-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0003-a
+  stage: review
+  role: verifier
+  slot: Q3
+  candidate: ma-0003
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: dad63c63f7fb782cfce275bc3f1ddd1e1aee9b34f3945d32243d8f53c7205a33
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 66.6
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 330032
+    cache_read: 308431
+    output: 4464
+    reasoning_output: 565
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0004-a
+  stage: solve
+  role: verifier
+  slot: Q3
+  candidate: ma-0004
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 735bbea7ae323758ac03f988658042746cefe500fe12e1fe0c62634740c35f6b
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 39.6
+  cli_duration_ms: 38966
+  turns: 9
+  tokens:
+    input: 8
+    cache_read: 90567
+    cache_write: 18233
+    output: 4791
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0004-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0004-a
+  stage: review
+  role: verifier
+  slot: Q3
+  candidate: ma-0004
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: 9ed33f1e337cd855d72bd36136b55d263b5cac6cc10731162ad513b136b830b2
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 48.6
+  cli_duration_ms: 48029
+  turns: 9
+  tokens:
+    input: 12
+    cache_read: 184480
+    cache_write: 11218
+    output: 5345
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0005-a
+  stage: solve
+  role: verifier
+  slot: Q4
+  candidate: ma-0005
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 0aedf43b0a0240411bfa68d35ebe8129f6fd1ea2aa120a3f670c2a72fd7fac5b
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 78.8
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 128180
+    cache_read: 116084
+    output: 3119
+    reasoning_output: 405
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0005-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0005-a
+  stage: review
+  role: verifier
+  slot: Q4
+  candidate: ma-0005
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: 27b3ecff701c3eb0c8c9e6235fc106cbeb4cfcfacd203aee8b716534dffa8816
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 109.4
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 333930
+    cache_read: 310701
+    output: 7120
+    reasoning_output: 1097
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: FAIL_REVIEW
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0006-a
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: d0cae560f86169f8e1c70198f31c2acfd805242ec316678ecab9722c5906d70c
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 32.4
+  cli_duration_ms: 31841
+  turns: 4
+  tokens:
+    input: 8
+    cache_read: 89857
+    cache_write: 16882
+    output: 4533
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0006-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0006-a
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: ac8fbe9e250119deca7dbc2b5b3df0d1ebaa66d6f5a3325ad1244c27d50ebe8d
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 46.6
+  cli_duration_ms: 45905
+  turns: 4
+  tokens:
+    input: 10
+    cache_read: 155660
+    cache_write: 16884
+    output: 6352
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0006-b
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0006
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 812bbddd30f829f4adaa81d043073046dd07437cd44b41136c3907f3756be949
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 83.8
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 88715
+    cache_read: 77130
+    output: 3613
+    reasoning_output: 1083
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0006-b: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0006-b
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0006
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: a7dd30808b70c366c37ecf43dcdb43f8910b35eab5e262127d1b68b78630a6b0
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 56.5
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 217464
+    cache_read: 199318
+    output: 5615
+    reasoning_output: 1529
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0007-a
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0007
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 5abe4452f6282a7956e7050aaa1cc26ea9557c78e6967037f7b2077ce8efed71
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 48.2
+  cli_duration_ms: 47462
+  turns: 9
+  tokens:
+    input: 8
+    cache_read: 90110
+    cache_write: 19051
+    output: 5596
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0007-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0007-a
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0007
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: 891333a3d2f0d0bf2f755059844d13ff77ecf8f898dd9cbe7800f2633623b8c8
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 43.3
+  cli_duration_ms: 42599
+  turns: 6
+  tokens:
+    input: 8
+    cache_read: 108176
+    cache_write: 8801
+    output: 4760
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0007-b
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0007
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 8948bf36b28d3cb8d4db33794551eaff4622aec0608dbfabc067945e0974c72a
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 77.7
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 125996
+    cache_read: 114444
+    output: 3167
+    reasoning_output: 1113
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0007-b: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0007-b
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0007
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: b1765de1a2e68c7e91bb2d3a2de4654537bd9b0f312ea690d9294e884216dcb7
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 64.9
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 280777
+    cache_read: 262287
+    output: 5499
+    reasoning_output: 1620
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: FAIL_REVIEW
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0008-a
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0008
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 81d4086f9d61003ef9ef59cc4e24d056cc38f0b6790811fc2345195ef0b69770
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 39.4
+  cli_duration_ms: 38745
+  turns: 8
+  tokens:
+    input: 8
+    cache_read: 90081
+    cache_write: 18010
+    output: 4685
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0008-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0008-a
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0008
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: d7389bc4dcec4d8a75626aa96a964ee80c68bd79b4d1785b4cd966607ab986ca
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 29.1
+  cli_duration_ms: 28346
+  turns: 5
+  tokens:
+    input: 8
+    cache_read: 101776
+    cache_write: 5261
+    output: 2871
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0008-b
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0008
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.3-astra
+  actual_model: gpt-6.3-astra
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 328de3ea5c1b18c152f6a38af68dc8d7c792df54cbba237d27c1c050eeff7c5e
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 47.3
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 79434
+    cache_read: 68809
+    output: 1763
+    reasoning_output: 97
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0008-b: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0008-b
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0008
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.3-astra
+  actual_model: gpt-6.3-astra
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: 5e7ec9bc6bab2cdc58aaccb6973f931fc1b2a03a541366e292dcf624233e0b51
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 47.9
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 217742
+    cache_read: 200643
+    output: 3157
+    reasoning_output: 108
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0009-a
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0009
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 965bef238795abaab686dbbb10612a5746f94e8de006359993198dcbb4f9f753
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 43.5
+  cli_duration_ms: 42836
+  turns: 8
+  tokens:
+    input: 8
+    cache_read: 89971
+    cache_write: 18501
+    output: 4924
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0009-a: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0009-a
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0009
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review.md
+  prompt_sha256: f78857f6b7d177715d17ed9ceb10738458d75f77f1f797fd3e2fa2387f9a0c49
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 45.5
+  cli_duration_ms: 44917
+  turns: 7
+  tokens:
+    input: 8
+    cache_read: 104427
+    cache_write: 7517
+    output: 4611
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0009-b
+  stage: solve
+  role: verifier
+  slot: Q5
+  candidate: ma-0009
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve.md
+  prompt_sha256: 0a6657e5a6ccfe25401988932559cc4dc54f0b04e2fe8ce87d153ad0a7b9a8a6
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:29:11+00:00'
+  wall_seconds: 86.1
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 126833
+    cache_read: 114873
+    output: 3638
+    reasoning_output: 729
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'verify-ma-0009-b: SOLVED'
+  round: 1
+- experiment: cm-001
+  task: verify-ma-0009-b
+  stage: review
+  role: verifier
+  slot: Q5
+  candidate: ma-0009
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review.md
+  prompt_sha256: 0b3de88c38261669d634f64c2f023fec2fc675e51b475c5b721606d12172e2e3
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:30:50+00:00'
+  wall_seconds: 61.0
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 291138
+    cache_read: 270641
+    output: 5762
+    reasoning_output: 1081
+  exit: 0
+  failed: false
+  fallback: none
+  same_session_as_blind_solve: true
+  blind_solve_unchanged: true
+  verification_outcome: FAIL_REVIEW
+  round: 1
+- experiment: cm-001
+  round: 2
+  task: revise-ma-0003-r1
+  stage: revise
+  role: author
+  candidate: ma-0003
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-revise.md
+  prompt_sha256: 4e7e4dae6858ab9e7d3853ced1d372c501d40abc4d782b430e1f9936de1e80a5
+  repo_commit: 288bcec
+  started_utc: '2027-01-02T10:43:37+00:00'
+  wall_seconds: 66.0
+  cli_duration_ms: 65481
+  turns: 8
+  tokens:
+    input: 14
+    cache_read: 230423
+    cache_write: 30348
+    output: 8817
+  exit: 0
+  failed: false
+  fallback: none
+  revision: 1
+  file_changed: true
+  changes_outside_allowed_path: []
+  result: 'revise-ma-0003-r1: READY ma-0003'
+- experiment: cm-001
+  round: 2
+  task: revise-ma-0005-r1
+  stage: revise
+  role: author
+  candidate: ma-0005
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-revise.md
+  prompt_sha256: 4c7ada4d55aca69c8b611c41caa0d248d7de7a8dc6faf801244fee21ddbe8b5b
+  repo_commit: 288bcec
+  started_utc: '2027-01-02T10:43:37+00:00'
+  wall_seconds: 82.7
+  cli_duration_ms: 82252
+  turns: 7
+  tokens:
+    input: 8
+    cache_read: 105318
+    cache_write: 28755
+    output: 9306
+  exit: 0
+  failed: false
+  fallback: none
+  revision: 1
+  file_changed: true
+  changes_outside_allowed_path: []
+  result: 'revise-ma-0005-r1: READY ma-0005'
+- experiment: cm-001
+  round: 2
+  task: revise-ma-0006-r1
+  stage: revise
+  role: author
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/author-revise.md
+  prompt_sha256: 39bfff1d6e76bd730a373e26cfaaf4837d261c579231bc69a6f202146d8a01ec
+  repo_commit: 288bcec
+  started_utc: '2027-01-02T10:43:37+00:00'
+  wall_seconds: 24.2
+  cli_duration_ms: 23721
+  turns: 6
+  tokens:
+    input: 6
+    cache_read: 64984
+    cache_write: 20027
+    output: 2222
+  exit: 0
+  failed: false
+  fallback: none
+  revision: 1
+  file_changed: true
+  changes_outside_allowed_path: []
+  result: 'revise-ma-0006-r1: READY ma-0006'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0003-a-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0003
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: 166ad721e86cfb9b49d7e53ba595d6bc24a48e4ef3795a954893490fe8e30af6
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 31.6
+  cli_duration_ms: 31033
+  turns: 6
+  tokens:
+    input: 6
+    cache_read: 61609
+    cache_write: 17045
+    output: 3825
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0003-a-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0003-a-r1
+  stage: review
+  role: verifier
+  candidate: ma-0003
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-opus-5-6
+  actual_model: claude-opus-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: d869a8d8dd3479fc08b68ea11b4c371d72326de85be962e3b67c975e6d5917aa
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 39.9
+  cli_duration_ms: 39154
+  turns: 5
+  tokens:
+    input: 10
+    cache_read: 144274
+    cache_write: 12461
+    output: 4597
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0003-b-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0003
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: 1deb27fc61db09c7bebd625134d06ef761e7cde06ad814a9835896e390226df8
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 60.3
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 104901
+    cache_read: 93352
+    output: 2270
+    reasoning_output: 528
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0003-b-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0003-b-r1
+  stage: review
+  role: verifier
+  candidate: ma-0003
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: bcc25833731b70901b418bf7c398a7657e39caeeb6f80c21e742e8da353b2abf
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 73.1
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 269464
+    cache_read: 245846
+    output: 5175
+    reasoning_output: 943
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0005-a-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0005
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: c2b93099a4bf85441df4315582ff6268023290df617f3df4b3af40119c431fc0
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 34.1
+  cli_duration_ms: 33634
+  turns: 4
+  tokens:
+    input: 8
+    cache_read: 90018
+    cache_write: 17259
+    output: 4850
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0005-a-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0005-a-r1
+  stage: review
+  role: verifier
+  candidate: ma-0005
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: 6775dc1eaac19af132e64c1c55b41d7bf4e9243762a39be3f763df973c0b25c0
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 53.7
+  cli_duration_ms: 53110
+  turns: 3
+  tokens:
+    input: 8
+    cache_read: 107753
+    cache_write: 11748
+    output: 8087
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0005-b-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0005
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: ec26d6ff450002393ce7cd0558d6b216d5f4731ba1da918fe8cdd1c8b7eb275b
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 82.9
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 146968
+    cache_read: 135152
+    output: 3349
+    reasoning_output: 859
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0005-b-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0005-b-r1
+  stage: review
+  role: verifier
+  candidate: ma-0005
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: 4e96fff24900a18c7d4c1c2c5110299b4b8a27101bb2d9c476448f4944beec36
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 102.0
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 339891
+    cache_read: 313457
+    output: 7504
+    reasoning_output: 2114
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0006-a-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: 3b00a49177158df6b02e2364002547ba7986eac1e5742fe6379250754f2e6734
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 37.6
+  cli_duration_ms: 37039
+  turns: 4
+  tokens:
+    input: 8
+    cache_read: 90287
+    cache_write: 17347
+    output: 5120
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0006-a-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0006-a-r1
+  stage: review
+  role: verifier
+  candidate: ma-0006
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: 5828f23fe2c081a5490bd93a81048c6ddf06f121afdbf5046a591de9206ad88c
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 43.2
+  cli_duration_ms: 42630
+  turns: 4
+  tokens:
+    input: 10
+    cache_read: 143652
+    cache_write: 9577
+    output: 5982
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0006-b-r1
+  stage: solve
+  role: verifier
+  candidate: ma-0006
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-solve-v2.md
+  prompt_sha256: 9f12babe3fa793c290ea7251e66aaae1967c0bdf8236e8e87dfc1f8ae0275669
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:45:12+00:00'
+  wall_seconds: 103.9
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 110799
+    cache_read: 98243
+    output: 4543
+    reasoning_output: 1410
+  exit: 0
+  failed: false
+  fallback: none
+  result: 'reverify-ma-0006-b-r1: SOLVED'
+- experiment: cm-001
+  round: 2
+  task: reverify-ma-0006-b-r1
+  stage: review
+  role: verifier
+  candidate: ma-0006
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/verifier-review-v2.md
+  prompt_sha256: 402911c26c72048ddc49821926c189b311b4f45ffda4f1557fcb92b07bd9d8a2
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:47:06+00:00'
+  wall_seconds: 69.0
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 275434
+    cache_read: 254931
+    output: 7288
+    reasoning_output: 1925
+  exit: 0
+  failed: false
+  fallback: none
+  blind_solve_unchanged: true
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 3
+  task: recheck-ma-0005-a
+  stage: recheck
+  role: verifier
+  candidate: ma-0005
+  provider: anthropic
+  cli: 2.1.358 (Claude Code)
+  requested_model: claude-sonnet-5-6
+  actual_model: claude-sonnet-5-6
+  requested_effort: high
+  effective_effort: not observable
+  brief: prompts/recheck.md
+  prompt_sha256: 8bd14500013a3e7ee237781159a594e5db4c9876b724cb21a7d7eaaab4eae321
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:55:12+00:00'
+  wall_seconds: 63.4
+  cli_duration_ms: 62830
+  turns: 5
+  tokens:
+    input: 10
+    cache_read: 142408
+    cache_write: 29778
+    output: 8831
+  exit: 0
+  failed: false
+  fallback: none
+  verification_outcome: PASS
+- experiment: cm-001
+  round: 3
+  task: recheck-ma-0005-b
+  stage: recheck
+  role: verifier
+  candidate: ma-0005
+  provider: openai
+  cli: codex-cli 0.180.0
+  requested_model: gpt-6.2-sol
+  actual_model: gpt-6.2-sol
+  requested_effort: high
+  effective_effort: high
+  brief: prompts/recheck.md
+  prompt_sha256: fc94d75ad82c169f346efa74c4814ab61e8c5eb5d387fb318f09c775ff15abc8
+  repo_commit: 3acc298
+  started_utc: '2027-01-02T10:55:12+00:00'
+  wall_seconds: 127.9
+  cli_duration_ms: not reported
+  turns: not reported
+  tokens:
+    input: 213753
+    cache_read: 193630
+    output: 5422
+    reasoning_output: 1981
+  exit: 0
+  failed: false
+  fallback: none
+  verification_outcome: FAIL
+reverifiers:
+  ma-0003-a:
+    model: claude-opus-5-6
+    effort: high
+  ma-0003-b:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0005-a:
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0005-b:
+    model: gpt-6.2-sol
+    effort: high
+  ma-0006-a:
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0006-b:
+    model: gpt-6.2-sol
+    effort: high
+recheckers:
+  ma-0005-a:
+    model: claude-sonnet-5-6
+    effort: high
+  ma-0005-b:
+    model: gpt-6.2-sol
+    effort: high
