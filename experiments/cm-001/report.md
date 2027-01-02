@@ -2,9 +2,24 @@
 
 **As of:** 02/01/2027
 **For:** the curriculum manager. Authors are not named in this report.
-**State:** the curriculum manager's final review is applied; the sheet's selection and order are
-approved, and the layout awaits review. In a draft pull request. Nothing is merged, no candidate is marked
+**State:** the curriculum manager has approved the selection, content and layout; its final
+correction is applied. Release preparation waits for the operator's explicit approval. In a draft pull request. Nothing is merged, no candidate is marked
 verified, and no sheet is defined under `sheets/`.
+
+## Final disposition
+
+The curriculum manager's final disposition is [cm-final-disposition.md](cm-final-disposition.md), as
+received; what was done is at the end of [final-decisions.md](final-decisions.md).
+
+- **Approved by the curriculum manager:** selection, difficulty progression, mathematical content
+  and the four-page layout with its explanation answer boxes.
+- **Correction made:** `ma.num.signed` removed from part (a) of ma-0005, accepting the recheck's
+  objection; kept on part (b) and at problem level. A marking note records that signed-number
+  reasoning shown in part (a) is supplementary evidence. Statement, solution, rubric and difficulty
+  unchanged. No new solve was run for this metadata-only correction.
+- **Not yet done, pending the operator's explicit approval:** formal verification of the five
+  problems, promotion of `sh-0001` into `sheets/`, the render without the draft flag, and reporting
+  the pull request ready.
 
 ## After the curriculum manager's final review
 
@@ -59,8 +74,8 @@ apart from the checks table.
 
 ## Reading order
 
-0. [cm-final-review.md](cm-final-review.md) and [final-decisions.md](final-decisions.md) - the final
-   review and the decisions; then [cm-review.md](cm-review.md) and [revision.md](revision.md) - the
+0. [cm-final-disposition.md](cm-final-disposition.md), [cm-final-review.md](cm-final-review.md) and
+   [final-decisions.md](final-decisions.md) - the final disposition, the final review and the decisions; then [cm-review.md](cm-review.md) and [revision.md](revision.md) - the
    first review, and what followed it.
 1. [candidate-index.md](candidate-index.md) - candidate ids by slot.
 2. [review.md](review.md) - each candidate's statement and characteristics, without authors.
@@ -144,6 +159,6 @@ Current results, after the final review:
 
 ## Waiting on
 
-- **The curriculum manager:** review of the final layout, from the draft PDF the operator uploads.
-- **The operator:** approval of formal release. Only then are the five problems marked verified,
-  the definition moved to `sheets/`, and this pull request reported ready to merge.
+- **The operator:** explicit approval of release preparation. Only then are the five problems
+  marked verified, the definition moved to `sheets/`, the sheet rendered without the draft flag,
+  and this pull request reported ready for final review. Merging is the operator's decision.

@@ -19,7 +19,7 @@ waits for the final layout to be reviewed and the operator's approval of formal 
 | ma-0003: part (c) is the strongest evidence of the skill; correct answers to (a) and (b) alone do not show it | Final review, item 5 | Recorded in the problem file as a marking note, and here |
 | ma-0005: difficulty 3 | Final review, item 1 | Set |
 | ma-0005: `reasoning` includes `method_selection` | Final review, item 2 | Set |
-| ma-0005: part (a) assesses `ma.num.signed` as well as `ma.alg.simplify` | Final review, item 3 | Set; one checker objects, below |
+| ma-0005: part (a) assesses `ma.num.signed` as well as `ma.alg.simplify` | Final review, item 3 | Set, then reversed by the final disposition after a checker's objection; see the end of this file |
 | ma-0005: the solution explains that different constant terms can reverse the comparison for positive $x$; the rubric refuses a bare "it depends on $x$" | Final review, item 4 | Done |
 | ma-0006: hint 1 compares splittings that end with the same piles; difficulty 5 | First review | Done in revision 1 |
 | ma-0004: deferred until factorisation has been introduced | First review | No change; `draft` |
@@ -122,3 +122,45 @@ pages: ma-0001 and ma-0002; ma-0003; ma-0005; ma-0006.
 3. Then, and not before: the five problems are marked `verified`, the definition moves to
    `sheets/sh-0001.yml`, the sheet is rendered without `--draft`, and the pull request is reported
    ready to merge.
+
+## Final disposition
+
+Added after the curriculum manager's final disposition, [cm-final-disposition.md](cm-final-disposition.md),
+kept as received. The sections above are the record as it stood before it.
+
+- **Approved by the curriculum manager:** the problem selection, the difficulty progression, the
+  mathematical content and the four-page layout, including the explanation answer boxes, after a
+  visual review of all four pages of the draft PDF.
+- **One correction, made:** `ma.num.signed` is removed from part (a) of ma-0005. It stays on part
+  (b) and in the problem's own `skills`. The statement, solution, rubric and difficulty 3 are
+  unchanged.
+- **Rationale, and the disagreement it settles.** In the recheck above, checker b objected that part
+  (a)'s rubric gives full credit to an answer that uses $x = 0$ as the counterexample and the
+  constant terms as the reason, which shows no reasoning about negative numbers; checker a judged
+  the listing correct. The final review had asked for the listing; the curriculum manager has now
+  accepted the objection. A part should list a skill only if a full-credit answer to it must show
+  that skill. Otherwise a correct answer would be recorded as evidence of something it did not
+  demonstrate - the same principle as the marking note on ma-0003.
+- **Supplementary evidence.** ma-0005 now carries a marking note: part (a) counts towards
+  simplifying only; where the working for part (a) does reason correctly about negative numbers,
+  that is recorded as supplementary evidence of signed-number skill.
+- **No new solve.** The correction changes metadata and adds a marking note. No independent
+  mathematical solve or recheck was run for it, as the disposition says none is required.
+- **Renderer:** further changes are deferred until practical testing of the sheet in use shows a
+  need.
+- **Unselected candidates:** ma-0004, ma-0007, ma-0008 and ma-0009 stay `draft`, with all
+  experimental evidence kept.
+- **Next sheet:** none is to be commissioned until the curriculum manager has reviewed this sheet's
+  assessment evidence.
+
+### Release preparation: waiting on the operator
+
+The disposition makes these steps subject to the operator's explicit approval. None has been taken:
+
+1. Formal verification of the five selected problems (`status: verified`, `verified_by`).
+2. `sh-0001` promoted into `sheets/`.
+3. Validation and regression tests.
+4. The learner-ready PDF rendered without the draft flag.
+5. Pull request 9 reported ready for the operator's final review.
+
+Merging and release remain the operator's decision.

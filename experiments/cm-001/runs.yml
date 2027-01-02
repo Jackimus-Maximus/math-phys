@@ -21,6 +21,9 @@ notes:
   were made by the orchestrator (claude-fable-5-2, in its own session, not a headless run: no telemetry record),
   and count as revision 2 of ma-0005 and revision 2 of ma-0003. Two recheck runs then reviewed ma-0005 with the
   whole file in view; its statement was unchanged, so no blind solve was repeated.'
+- 'After the curriculum manager''s final disposition the orchestrator removed ma.num.signed from part (a) of ma-0005
+  and added a marking note: revision 3 of ma-0005, metadata only, with no model run and no recheck, as the disposition
+  directs.'
 id_assignment:
   method: random within Q3 and within Q5; fixed for Q1, Q2, Q4
   seed: 2059186836
@@ -257,7 +260,7 @@ runs:
   exit: 0
   failed: false
   fallback: none
-  revisions: 2
+  revisions: 3
   file_written: true
   changes_outside_allowed_path: []
   result: 'author-ma-0005: READY ma-0005'
