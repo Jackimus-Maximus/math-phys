@@ -13,7 +13,7 @@ waits for the final layout to be reviewed and the operator's approval of formal 
 
 | Decision | Source | State |
 |----------|--------|-------|
-| The sheet `sh-0001`, Algebraic Foundations I, is ma-0001, ma-0002, ma-0003, ma-0005, ma-0006, in that order | Final review | Approved by the curriculum manager; [proposed-sheet.yml](proposed-sheet.yml) unchanged |
+| The sheet `sh-0001`, Algebraic Foundations I, is ma-0001, ma-0002, ma-0003, ma-0005, ma-0006, in that order | Final review | Approved by the curriculum manager; [proposed-sheet.yml](../../sheets/sh-0001.yml) (since promoted to `sheets/sh-0001.yml`) unchanged |
 | ma-0001, ma-0002: as written | First review | No change since first written |
 | ma-0003: three parts, with an explanation rubric; difficulty 3 | First review | Done in revision 1 |
 | ma-0003: part (c) is the strongest evidence of the skill; correct answers to (a) and (b) alone do not show it | Final review, item 5 | Recorded in the problem file as a marking note, and here |
@@ -153,14 +153,34 @@ kept as received. The sections above are the record as it stood before it.
 - **Next sheet:** none is to be commissioned until the curriculum manager has reviewed this sheet's
   assessment evidence.
 
-### Release preparation: waiting on the operator
+### Release preparation
 
-The disposition makes these steps subject to the operator's explicit approval. None has been taken:
+The operator approved release preparation on 02/01/2027. Done:
 
-1. Formal verification of the five selected problems (`status: verified`, `verified_by`).
-2. `sh-0001` promoted into `sheets/`.
-3. Validation and regression tests.
-4. The learner-ready PDF rendered without the draft flag.
-5. Pull request 9 reported ready for the operator's final review.
+1. **Formal verification.** ma-0001, ma-0002, ma-0003, ma-0005 and ma-0006 are `status: verified`,
+   `verified_by: problem-verifier 02/01/2027`. The basis for each, against
+   [docs/verification.md](../../docs/verification.md):
 
-Merging and release remain the operator's decision.
+   | Problem | Format and typeset | Code check | Independent solve | Statement review |
+   |---------|--------------------|------------|-------------------|------------------|
+   | ma-0001 | PASS | Author's check and the verifier's own calculation agree | One blind solve, agrees | PASS, no issues |
+   | ma-0002 | PASS | Author's check and the verifier's own calculation agree | One blind solve, agrees | PASS, no issues |
+   | ma-0003 | PASS | Parts (a), (b): both agree. Part (c) is `explain`: rubric reviewed | Three blind solves (one of the original, two of the revision), all agree | PASS from both reverifiers, no blocking issue |
+   | ma-0005 | PASS | `explain` answers: no code check; the algebra they rest on was checked in code | Three blind solves (one of the original, two of the revised statement), all agree | PASS from both reverifiers; the recheck's one objection was accepted and corrected by the final disposition |
+   | ma-0006 | PASS | Author's check and each verifier's own calculation agree | Four blind solves (the statement never changed), all agree | PASS from all four |
+
+   What the verification did not cover, stated plainly: the final changes to ma-0005 (the solution's
+   second reason, one rubric point, metadata) were reviewed by two checkers with the file in view,
+   not by a new blind solve, since the statement did not change; the last metadata correction to
+   ma-0005 and the marking notes on ma-0003 and ma-0005 were reviewed by the curriculum manager and
+   not by a verifier run.
+2. **Sheet promoted.** The definition is now [sheets/sh-0001.yml](../../sheets/sh-0001.yml),
+   with the same five references in the same order.
+3. **Validation and tests.** `uv run python tools/check.py`: PASS, 20 skills, 10 problems, 1 sheet,
+   0 warnings. `uv run pytest -q`: 75 passed.
+4. **Learner-ready render.** `uv run python tools/render.py sheets/sh-0001.yml` (no draft flag):
+   PASS, four pages, no DRAFT mark. The PDF is not committed; the command reproduces it.
+5. **Ready.** Pull request 9 is reported to the operator as ready for final review.
+
+Not done, and not the agents' to decide: merging the pull request and giving the sheet to the
+learner. ma-0004, ma-0007, ma-0008 and ma-0009 remain `draft`.

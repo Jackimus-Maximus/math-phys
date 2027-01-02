@@ -122,7 +122,7 @@ None blocks use of the problem in the verifiers' judgement. None has been acted 
 
 ## Proposed sheet
 
-[proposed-sheet.yml](proposed-sheet.yml): `sh-0001`, Algebraic Foundations I, in slot order -
+[proposed-sheet.yml](../../sheets/sh-0001.yml) (since promoted to `sheets/sh-0001.yml`): `sh-0001`, Algebraic Foundations I, in slot order -
 ma-0001, ma-0002, ma-0003, ma-0005, ma-0006, each at version 1.
 
 - It is kept in this folder, not in `sheets/`, because a sheet may reference verified problems only

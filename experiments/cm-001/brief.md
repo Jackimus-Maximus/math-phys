@@ -5,7 +5,8 @@
 sheet, Algebraic Foundations I, written as a first controlled comparison of problem authorship
 across Claude and Codex workers.
 **Status:** reviewed by the curriculum manager ([cm-review.md](cm-review.md)); three candidates
-revised and reverified ([revision.md](revision.md)). All candidates are `draft`; no sheet is defined.
+revised and reverified ([revision.md](revision.md)); five verified and the sheet defined
+([final-decisions.md](final-decisions.md)). The four unselected candidates are `draft`.
 
 This file is the reusable specification. What was run is in [runs.yml](runs.yml); the candidates are
 presented without their authors in [review.md](review.md).

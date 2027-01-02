@@ -2,9 +2,12 @@
 
 **As of:** 02/01/2027
 **For:** the curriculum manager. Authors are not named in this report.
-**State:** the curriculum manager has approved the selection, content and layout; its final
-correction is applied. Release preparation waits for the operator's explicit approval. In a draft pull request. Nothing is merged, no candidate is marked
-verified, and no sheet is defined under `sheets/`.
+**State:** the curriculum manager has approved the selection, content and layout, and the operator
+has approved release preparation. Five problems are verified and `sheets/sh-0001.yml` is defined.
+The pull request is ready for the operator's final review; it is not merged.
+
+The sections below are in reverse order of time. Each describes the state when it was written; this
+line and the "Final disposition" section are current.
 
 ## Final disposition
 
@@ -17,9 +20,12 @@ received; what was done is at the end of [final-decisions.md](final-decisions.md
   objection; kept on part (b) and at problem level. A marking note records that signed-number
   reasoning shown in part (a) is supplementary evidence. Statement, solution, rubric and difficulty
   unchanged. No new solve was run for this metadata-only correction.
-- **Not yet done, pending the operator's explicit approval:** formal verification of the five
-  problems, promotion of `sh-0001` into `sheets/`, the render without the draft flag, and reporting
-  the pull request ready.
+- **Release preparation, done on the operator's approval:** the five selected problems are marked
+  verified; the definition is [sheets/sh-0001.yml](../../sheets/sh-0001.yml); the learner-ready PDF
+  renders without the draft flag, four pages. The basis for each problem's verification, and what
+  it did not cover, is in [final-decisions.md](final-decisions.md).
+- **Not done:** the pull request is not merged and the sheet is not released; both are the
+  operator's decision. The four unselected candidates stay `draft`.
 
 ## After the curriculum manager's final review
 
@@ -57,7 +63,7 @@ apart from the checks table.
 - **Open point at that time, since ruled:** ma-0005 declared difficulty 2 after its author's
   reassessment; both verifiers rated the revised problem 3. Other
   non-blocking points are listed in [revision.md](revision.md).
-- **Proposed sheet:** [proposed-sheet.yml](proposed-sheet.yml), outside `sheets/` because its
+- **Proposed sheet:** [proposed-sheet.yml](../../sheets/sh-0001.yml) (since promoted to `sheets/sh-0001.yml`), outside `sheets/` because its
   problems are draft. Its draft preview renders: four pages, marked DRAFT.
 - **Original outputs preserved:** the nine files as first written are in commit `288bcec`; the
   first-round review, verification files and telemetry are unchanged, and round 2 telemetry is
@@ -117,11 +123,10 @@ Current results, after the final review:
 
 | Check | Result |
 |-------|--------|
-| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 0 sheets, 0 warnings |
+| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 1 sheet, 0 warnings |
 | `uv run pytest -q` | 75 passed |
-| `uv run python tools/render.py --preview ma-0001 ... ma-0009` | PASS: all nine statements typeset |
-| `uv run python tools/render.py experiments/cm-001/proposed-sheet.yml --draft` | PASS: four pages, marked DRAFT |
-| Final sheet render, without `--draft` | Not run: the problems are not verified |
+| `uv run python tools/render.py sheets/sh-0001.yml` | PASS: four pages, no DRAFT mark |
+| `uv run python tools/render.py --preview ma-0004 ma-0007 ma-0008 ma-0009` | PASS: the four unselected statements typeset |
 | Blind-solve files unchanged after the review stage | Confirmed by hash for all 13 first-round and all 6 reverification runs |
 | Scan of the package for credentials, private paths and learner information | None found |
 
@@ -159,6 +164,7 @@ Current results, after the final review:
 
 ## Waiting on
 
-- **The operator:** explicit approval of release preparation. Only then are the five problems
-  marked verified, the definition moved to `sheets/`, the sheet rendered without the draft flag,
-  and this pull request reported ready for final review. Merging is the operator's decision.
+- **The operator:** final review of this pull request, and the decisions to merge it and to release
+  the sheet.
+- **The curriculum manager:** nothing further for this sheet. No second sheet is to be commissioned
+  until it has reviewed the first sheet's assessment evidence.
