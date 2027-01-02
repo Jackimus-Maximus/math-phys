@@ -4,7 +4,8 @@
 **Serves:** the curriculum manager's directive CM-001: candidates for a five-question diagnostic
 sheet, Algebraic Foundations I, written as a first controlled comparison of problem authorship
 across Claude and Codex workers.
-**Status:** candidates are `draft`, awaiting the curriculum manager's review. No sheet is defined.
+**Status:** reviewed by the curriculum manager ([cm-review.md](cm-review.md)); three candidates
+revised and reverified ([revision.md](revision.md)). All candidates are `draft`; no sheet is defined.
 
 This file is the reusable specification. What was run is in [runs.yml](runs.yml); the candidates are
 presented without their authors in [review.md](review.md).
@@ -64,6 +65,12 @@ session:
 
 Q1 to Q4 candidates have one verifier each, from the other provider than the author. Q5 candidates
 have two each, one Claude and one Codex, neither on the author's model.
+
+After the curriculum manager's review, the blind stage is given the statement alone, with no skill
+named; the skill is revealed in the second stage. The version 2 prompts
+([prompts/verifier-solve-v2.md](prompts/verifier-solve-v2.md),
+[prompts/verifier-review-v2.md](prompts/verifier-review-v2.md)) were used for the reverification in
+[revision.md](revision.md) and are the ones to reuse.
 
 ## Telemetry
 

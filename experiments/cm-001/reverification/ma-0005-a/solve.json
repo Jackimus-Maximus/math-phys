@@ -1,0 +1,25 @@
+{
+  "answer": "A = 3*x + 16, B = x + 16, A - B = 2*x. (a) Claim 'A has the greater coefficient of x' is true (3 > 1). Claim 'the expression with the greater coefficient of x is always greater' is false (x = -1 gives A = 13, B = 15). Claim 'A > B for every real x' is false (x = -1: 13 < 15; x = 0: A = B = 16). The coefficient gives the rate of change, not which value is larger; for negative x a larger coefficient gives a smaller term. (b) A < B for x < 0, A = B for x = 0, A > B for x > 0, because A - B = 2*x identically and has the sign of x.",
+  "code_check": "ran",
+  "code_check_summary": "Sympy confirmed A = 3x + 16, B = x + 16, A - B = 2x, solution sets A > B on (0, oo), A = B at {0}, A < B on (-oo, 0), and the sampled values including the counterexamples.",
+  "ambiguity_or_domain_issues": [
+    "Minor: the statement does not say how many claims the student makes; the natural split is three (coefficient comparison, general rule, conclusion), but a solver could merge or omit the first. The mathematical answer is unaffected."
+  ],
+  "prerequisite_knowledge": [
+    "Expanding brackets, including with a negative multiplier",
+    "Collecting like terms",
+    "Meaning of the coefficient of x",
+    "Arithmetic and order of negative numbers",
+    "Comparing two quantities by the sign of their difference (or solving a linear inequality)",
+    "A single counterexample disproves a universal claim, but examples do not prove one"
+  ],
+  "skills_exercised": ["ma.alg.simplify", "ma.num.signed"],
+  "proposed_difficulty": 3,
+  "difficulty_rationale": "The simplification is routine, but the solver must choose without being told to examine the sign of A - B, cover negative, zero and positive x, and explain why the coefficient argument fails. No non-routine insight is needed.",
+  "alternative_approaches": [
+    "Graph y = 3x + 16 and y = x + 16: same intercept, different gradients, crossing at (0, 16)",
+    "Write A = B + 2x and use the sign of 2x",
+    "Solve 3x + 16 > x + 16, = and < using reversible steps"
+  ],
+  "method_revealed_by_statement": false
+}

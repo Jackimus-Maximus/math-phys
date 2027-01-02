@@ -1,0 +1,21 @@
+{
+  "answer": "34",
+  "code_check": "ran",
+  "code_check_summary": "An exhaustive search using exact fractions found 34 to be the only terminal pile count with a recorded product of 5/8.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Adding fractions with a common denominator and cancelling nonzero factors in products",
+    "Evaluating and comparing powers of 2 with nonnegative integer exponents",
+    "Using the conserved total of 40 counters to count piles of size 1 and 2"
+  ],
+  "skills_exercised": [
+    "ma.alg.structure",
+    "ma.alg.fractions"
+  ],
+  "proposed_difficulty": 5,
+  "difficulty_rationale": "The main insight is to connect each reciprocal sum to the change in the product of the current pile sizes, revealing an invariant across all moves. The statement leaves this structural transformation to the solver.",
+  "alternative_approaches": [
+    "Prove by induction that splitting any pile completely into singletons gives a recorded product equal to the original pile size, then extend Priya's sequence by splitting the remaining pairs."
+  ],
+  "method_revealed_by_statement": false
+}

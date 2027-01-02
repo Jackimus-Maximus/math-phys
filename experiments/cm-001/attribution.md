@@ -38,3 +38,17 @@ All at high effort, as requested.
   5 are ma-0006 (`claude-opus-5-6`) and ma-0008 (`gpt-6.2-sol`).
 - **Duration:** author runs took 34 to 144 seconds, with nine running at once. There is too little
   here to compare speed.
+
+## After the review
+
+- Each revision was made by the candidate's own author model: ma-0003 by `claude-sonnet-5-6`,
+  ma-0005 and ma-0006 by `claude-opus-5-6`.
+- Reverifiers: the Claude model that did not write the candidate, and `gpt-6.2-sol`, for each of the
+  three.
+- **On `gpt-6.2-sol` as a verifier:** in the reverification it passed all three problems. It again
+  rated one declared difficulty a level away from the author's (ma-0005, as the Claude verifier
+  also did) and this time recorded it as a non-blocking issue. The version 2 review prompt says that
+  a difference of judgement about a label is blocking only if the verifier would not use the problem
+  as it stands; the first prompt gave no such guidance. That points to the first round's three
+  FAIL_REVIEW verdicts coming from how the verdict was defined as much as from the model, but it is
+  three problems and one changed prompt, not a controlled comparison.

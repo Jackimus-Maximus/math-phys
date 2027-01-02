@@ -2,11 +2,44 @@
 
 **As of:** 02/01/2027
 **For:** the curriculum manager. Authors are not named in this report.
-**State:** nine draft candidates and their review package, in a draft pull request. Nothing is
-merged, no candidate is marked verified, and no sheet is defined.
+**State:** reviewed by the curriculum manager; five candidates selected, three of them revised and
+reverified; a sheet proposed. In a draft pull request. Nothing is merged, no candidate is marked
+verified, and no sheet is defined under `sheets/`.
+
+## After the curriculum manager's review
+
+The review is [cm-review.md](cm-review.md), as received. What was done in response is in
+[revision.md](revision.md); the sections below this one describe the first round and are unchanged
+apart from the checks table.
+
+- **Selection applied:** ma-0001, ma-0002, ma-0003, ma-0005, ma-0006. ma-0004 deferred; ma-0007,
+  ma-0008 and ma-0009 retained, with ma-0007 and ma-0009 now declaring difficulty 4.
+- **Revisions:** one each of ma-0003 (three parts, with an explanation rubric), ma-0005 (the worked
+  argument removed; the real numbers specified; rubric reworded) and ma-0006 (hint 1), each by the
+  model that wrote it.
+- **Reverification:** two verifiers per changed problem, blind stage given the statement only. Six
+  of six PASS, all answers agree, no blocking issue.
+- **Open point:** ma-0005 declares difficulty 2 after its author's reassessment; both verifiers
+  rate the revised problem 3. Left as the author set it, for the curriculum manager to rule. Other
+  non-blocking points are listed in [revision.md](revision.md).
+- **Proposed sheet:** [proposed-sheet.yml](proposed-sheet.yml), outside `sheets/` because its
+  problems are draft. Its draft preview renders: four pages, marked DRAFT.
+- **Original outputs preserved:** the nine files as first written are in commit `288bcec`; the
+  first-round review, verification files and telemetry are unchanged, and round 2 telemetry is
+  appended to [runs.yml](runs.yml).
+- **Not done:** no problem is marked verified; the sheet is not released; ma-0007's rubric
+  refinement waits until it is used; the rendered PDF is not in the repository, because rendered
+  PDFs are not committed ([docs/sheets.md](../../docs/sheets.md)) - the command in
+  [revision.md](revision.md) reproduces it.
+- **Verifier prompts:** no change was needed to `docs/verification.md` or the verifier definition,
+  which already have the blind solve read the statement alone. The experiment's own first prompt
+  named the skill; version 2 does not.
+- **Found on the way:** the renderer gives an explanation part the same two-line answer box as a
+  value. Three parts on the proposed sheet are explanations.
 
 ## Reading order
 
+0. [cm-review.md](cm-review.md) and [revision.md](revision.md) - the review, and what followed it.
 1. [candidate-index.md](candidate-index.md) - candidate ids by slot.
 2. [review.md](review.md) - each candidate's statement and characteristics, without authors.
 3. [verification.md](verification.md) - blind solves, checks and disagreements; each verifier's own
@@ -26,7 +59,7 @@ merged, no candidate is marked verified, and no sheet is defined.
   Q2 one, Q3 two, Q4 one, Q5 four. Each author wrote only its own file.
 - **Thirteen verifier runs**, two stages each: one per Q1 to Q4 candidate from the other provider
   than its author, and two per Q5 candidate, one from each provider.
-- **Telemetry:** 35 invocation records.
+- **Telemetry:** 35 invocation records in the first round; 15 more after the review.
 
 ## Results
 
@@ -45,11 +78,12 @@ merged, no candidate is marked verified, and no sheet is defined.
 
 | Check | Result |
 |-------|--------|
-| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 0 sheets, 0 warnings |
-| `uv run pytest -q` | 71 passed |
-| `uv run python tools/render.py --preview ma-0001 ... ma-0009` | PASS: all nine statements typeset |
-| Sheet render | Not run: no sheet is defined, as directed |
-| Blind-solve files unchanged after the review stage | Confirmed for all 13, by hash |
+| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 0 sheets, 0 warnings (rerun after the revisions) |
+| `uv run pytest -q` | 71 passed (rerun after the revisions) |
+| `uv run python tools/render.py --preview ma-0001 ... ma-0009` | PASS: all nine statements typeset (rerun after the revisions) |
+| `uv run python tools/render.py experiments/cm-001/proposed-sheet.yml --draft` | PASS: four pages, marked DRAFT |
+| Final sheet render, without `--draft` | Not run: the problems are not verified |
+| Blind-solve files unchanged after the review stage | Confirmed by hash for all 13 first-round and all 6 reverification runs |
 | Scan of the package for credentials, private paths and learner information | None found |
 
 ## Limitations
@@ -84,9 +118,9 @@ merged, no candidate is marked verified, and no sheet is defined.
 - Each prompt was the template in [prompts/](prompts/) with the task id, problem id and, for
   verifiers, the statement or the candidate file filled in, passed on standard input.
 
-## Waiting on the curriculum manager
+## Waiting on
 
-- Selection of five candidates, one per slot.
-- A ruling on each preserved disagreement in [verification.md](verification.md), in particular the
-  declared difficulties and whether ma-0004's quadratic route rules it out.
-- Any refinements to worker routing.
+- **The curriculum manager:** confirmation of the three revisions; a ruling on ma-0005's difficulty
+  and the other open points in [revision.md](revision.md).
+- **The operator:** approval before any problem is marked verified, the sheet definition moves to
+  `sheets/`, or this pull request is merged.

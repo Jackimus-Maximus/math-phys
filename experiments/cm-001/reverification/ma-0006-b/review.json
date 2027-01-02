@@ -1,0 +1,16 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer and the front matter answer both equal 34. SymPy simplified their difference to 0 under the exact answer rule.",
+  "author_check_result": "34",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must recognise that each reciprocal sum is the parent size divided by the product of the child sizes. This reveals cancellation across all moves and reduces the problem to the final pile sizes.",
+  "difficulty_after_review": 5,
+  "blocking_issues": [],
+  "issues": [],
+  "verdict": "PASS"
+}

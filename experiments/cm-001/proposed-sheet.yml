@@ -1,0 +1,12 @@
+# PROPOSED - not a sheet. Kept outside sheets/ because a sheet may reference verified problems
+# only (docs/sheets.md) and these are draft. It becomes sheets/sh-0001.yml, unchanged, once the
+# review gate is passed and the five problems are verified.
+id: sh-0001
+title: Algebraic Foundations I
+created: 02/01/2027
+problems:
+  - ma-0001@1
+  - ma-0002@1
+  - ma-0003@1
+  - ma-0005@1
+  - ma-0006@1
