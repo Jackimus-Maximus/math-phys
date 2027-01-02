@@ -1,0 +1,23 @@
+{
+  "answer": "34",
+  "code_check": "ran",
+  "code_check_summary": "An exhaustive memoised search of all split histories from 40 counters found that the only end state with product 5/8 is 28 piles of 1 and 6 piles of 2, i.e. 34 piles.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Adding unit fractions with a common denominator: 1/a + 1/b = (a+b)/(ab)",
+    "Multiplying fractions and cancelling common factors",
+    "Recognising 64 as 2^6",
+    "Setting up a simple count of counters and piles (40 - 2*6 = 28 ones)"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must spot, without being told, that 1/a + 1/b = n/(ab) with n the pile being split, so the product over all moves telescopes to 40 divided by the product of the final pile sizes. This is recognising and using structure as the skill describes.",
+  "proposed_difficulty": 4,
+  "difficulty_rationale": "The method is not signalled and needs a fraction rewrite combined with a telescoping or invariant argument and a counting step in an unfamiliar context. It is borderline 5, but small-case experiments make the pattern discoverable.",
+  "alternative_approaches": [
+    "Invariant: (product of written numbers) x (product of current pile sizes) is always 40",
+    "Strong induction: fully processing a pile of n gives product n / (product of its final pile sizes)",
+    "Experiment with small piles to conjecture path independence, then apply it (needs proof to be complete)",
+    "Choose a convenient splitting order and compute the telescoping product (assumes path independence)"
+  ],
+  "method_revealed_by_statement": false
+}

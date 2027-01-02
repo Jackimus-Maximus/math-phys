@@ -1,0 +1,19 @@
+{
+  "answer": "7/6",
+  "code_check": "ran",
+  "code_check_summary": "SymPy evaluated the original expression with exact arithmetic and returned 7/6.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Standard order of operations, including grouping and the precedence of an exponent over a leading minus",
+    "Sign rules for products and quotients and the effect of an odd exponent on a negative base",
+    "Fraction multiplication, division by reciprocals, subtraction using common denominators, and reduction to lowest terms"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The calculation directly tests powers, order of operations, and arithmetic with negative integers and fractions. The requested response is the value alone.",
+  "proposed_difficulty": 2,
+  "difficulty_rationale": "The solver applies standard precedence and fraction arithmetic in several elementary steps. Each next operation follows from the grouping of the expression.",
+  "alternative_approaches": [
+    "Combine the outer terms over the grouped divisor, then clear the inner denominators with a common scale factor."
+  ],
+  "method_revealed_by_statement": false
+}

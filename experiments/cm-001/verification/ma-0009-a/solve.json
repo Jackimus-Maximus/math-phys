@@ -1,0 +1,22 @@
+{
+  "answer": "324",
+  "code_check": "ran",
+  "code_check_summary": "Sympy proved that the increase equals (a5 - a16)*(a15 - a6) for a general row of 20, and an exhaustive search over all ordered choices of those four cards gave a maximum of 324, confirmed by scoring an explicit full row.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Representing unknown card values with letters",
+    "Expanding and collecting like terms, with signs handled correctly",
+    "Factorising by grouping: pr + qs - pq - rs = (p - s)(r - q)",
+    "Multiplication is commutative, so reversing a block keeps its internal products",
+    "For a fixed sum, a product of two positive numbers is greatest when they are equal (or comparing the two candidate pairings directly)"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must see, without being told, that only the two end pairs change and that the change factorises as (p - s)(r - q). Both are uses of symmetry and hidden factorisation, as the skill describes.",
+  "proposed_difficulty": 4,
+  "difficulty_rationale": "The algebra is short, but the solver must introduce the variables, spot the invariance inside the reversed block, factorise by grouping and then optimise over distinct integers, in an unfamiliar setting with no method signalled. It could be argued up to 5 for the structural insight.",
+  "alternative_approaches": [
+    "After factorising, argue that the cards used must be 20, 19, 2 and 1, then compare the two pairings 19*17 = 323 and 18*18 = 324 instead of using a sum bound",
+    "Work with pr + qs - pq - rs unfactorised and try extreme values; this can reach 324 but does not justify the maximum"
+  ],
+  "method_revealed_by_statement": false
+}

@@ -1,0 +1,20 @@
+{
+  "answer": "324",
+  "code_check": "ran",
+  "code_check_summary": "Computing all 19 adjacent products before and after reversal for each of the 116,280 ordered assignments of the four boundary cards gave a maximum increase of 324.",
+  "ambiguity_or_domain_issues": [],
+  "prerequisite_knowledge": [
+    "Integer arithmetic and ordering, including signed differences",
+    "Commutativity of multiplication",
+    "Collecting terms and factoring out common factors using the distributive law",
+    "Nonnegativity of squares and basic inequalities"
+  ],
+  "primary_skill_assessed": "yes",
+  "primary_skill_reason": "The solver must recognize that reversing the block preserves its internal adjacent products and then factor the signed score change into two differences. The statement leaves both structural steps for the solver to discover.",
+  "proposed_difficulty": 4,
+  "difficulty_rationale": "The solver transfers symmetry and factorization to a card reversal and then has to prove a sharp bound on the product of two differences that use distinct cards. Finding an arrangement that attains the bound completes the optimization.",
+  "alternative_approaches": [
+    "Split the upper-bound argument according to whether either absolute difference is 19, which would use both endpoint cards and limit the other difference to 17."
+  ],
+  "method_revealed_by_statement": false
+}

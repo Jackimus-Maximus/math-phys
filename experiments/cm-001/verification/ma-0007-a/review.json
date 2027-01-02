@@ -1,0 +1,16 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "Both answers are 65/2, confirmed equal in sympy. The routes differ only in whether x is separated out before or after the reciprocal property is used.",
+  "author_check_result": "40 - 15/2 evaluated in sympy gives 65/2, equal to the front matter value. tools/check.py was not run on the candidate because its file is not in this checkout.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "difficulty_after_review": 4,
+  "issues": [
+    "Non-blocking: difficulty is declared 5 but I judge it 4, because the prominent reciprocal condition invites trying 1/x and the steps after that are short. 5 is defensible, so this is a one-level difference of judgement.",
+    "Non-blocking: the statement asks for an explanation but reasoning omits justification. One convenient list gives 65/2 without a general argument, and the exact answer kind checks only the value."
+  ],
+  "verdict": "PASS"
+}

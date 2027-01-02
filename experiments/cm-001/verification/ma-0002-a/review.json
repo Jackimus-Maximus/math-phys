@@ -1,0 +1,13 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer and the front matter answer are both y - 1, and sympy simplifies their difference to 0.",
+  "author_check_result": "Ran in sympy: the check expands to y - 1, and check - value simplifies to 0.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "difficulty_after_review": 2,
+  "issues": [],
+  "verdict": "PASS"
+}

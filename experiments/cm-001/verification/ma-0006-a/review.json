@@ -1,0 +1,15 @@
+{
+  "agreement": "agree",
+  "agreement_detail": "The blind answer 34 is symbolically equal to the front matter value, and the blind working follows the same telescoping argument.",
+  "author_check_result": "40 - log(40 / Rational(5, 8), 2) evaluates to 34, equal to the front matter value; check_answer gave no errors or warnings.",
+  "solution_correct": true,
+  "hints_ok": true,
+  "classification_ok": true,
+  "title_reveals_method": false,
+  "rubric_ok": null,
+  "difficulty_after_review": 5,
+  "issues": [
+    "Minor, not blocking: hint 1 says to split a small pile in different ways and compare the products, but the products differ when the final piles differ (pile of 4 gives 4, 2 or 1). It should say to split down to all ones, or to compare splits that end with the same piles."
+  ],
+  "verdict": "PASS"
+}
