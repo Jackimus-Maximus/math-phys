@@ -2,9 +2,29 @@
 
 **As of:** 02/01/2027
 **For:** the curriculum manager. Authors are not named in this report.
-**State:** reviewed by the curriculum manager; five candidates selected, three of them revised and
-reverified; a sheet proposed. In a draft pull request. Nothing is merged, no candidate is marked
+**State:** the curriculum manager's final review is applied; the sheet's selection and order are
+approved, and the layout awaits review. In a draft pull request. Nothing is merged, no candidate is marked
 verified, and no sheet is defined under `sheets/`.
+
+## After the curriculum manager's final review
+
+The final review is [cm-final-review.md](cm-final-review.md), as received; the decisions and what
+was done are in [final-decisions.md](final-decisions.md).
+
+- **Sheet:** the selection and order of `sh-0001` are approved by the curriculum manager.
+- **ma-0005:** difficulty 3, `method_selection` added, `ma.num.signed` added to part (a), the
+  solution and one rubric point improved as directed. Every earlier difficulty assessment is kept
+  in the record.
+- **ma-0003:** a marking note records that part (c) is the strongest evidence of the skill.
+- **Recheck of ma-0005:** two checkers; both find the solution correct, the rubric markable and
+  difficulty 3. One passes it. The other fails it on one point, preserved and not resolved: part
+  (a) can earn full marks without showing any signed-number reasoning, so listing `ma.num.signed`
+  there may credit a skill the answer did not show.
+- **Renderer:** an `explain` answer now gets a 5 cm box, taken out of the working space. The ingest
+  contract is unchanged. Four new tests.
+- **Draft PDF:** not committed; given to the operator to upload.
+- **Not done, by direction:** nothing is marked verified, the sheet is not in `sheets/`, and the
+  pull request is not ready to merge. Those follow the layout review and the operator's approval.
 
 ## After the curriculum manager's review
 
@@ -19,8 +39,8 @@ apart from the checks table.
   model that wrote it.
 - **Reverification:** two verifiers per changed problem, blind stage given the statement only. Six
   of six PASS, all answers agree, no blocking issue.
-- **Open point:** ma-0005 declares difficulty 2 after its author's reassessment; both verifiers
-  rate the revised problem 3. Left as the author set it, for the curriculum manager to rule. Other
+- **Open point at that time, since ruled:** ma-0005 declared difficulty 2 after its author's
+  reassessment; both verifiers rated the revised problem 3. Other
   non-blocking points are listed in [revision.md](revision.md).
 - **Proposed sheet:** [proposed-sheet.yml](proposed-sheet.yml), outside `sheets/` because its
   problems are draft. Its draft preview renders: four pages, marked DRAFT.
@@ -34,12 +54,14 @@ apart from the checks table.
 - **Verifier prompts:** no change was needed to `docs/verification.md` or the verifier definition,
   which already have the blind solve read the statement alone. The experiment's own first prompt
   named the skill; version 2 does not.
-- **Found on the way:** the renderer gives an explanation part the same two-line answer box as a
-  value. Three parts on the proposed sheet are explanations.
+- **Found on the way, since changed:** the renderer gave an explanation part the same two-line
+  answer box as a value.
 
 ## Reading order
 
-0. [cm-review.md](cm-review.md) and [revision.md](revision.md) - the review, and what followed it.
+0. [cm-final-review.md](cm-final-review.md) and [final-decisions.md](final-decisions.md) - the final
+   review and the decisions; then [cm-review.md](cm-review.md) and [revision.md](revision.md) - the
+   first review, and what followed it.
 1. [candidate-index.md](candidate-index.md) - candidate ids by slot.
 2. [review.md](review.md) - each candidate's statement and characteristics, without authors.
 3. [verification.md](verification.md) - blind solves, checks and disagreements; each verifier's own
@@ -59,7 +81,7 @@ apart from the checks table.
   Q2 one, Q3 two, Q4 one, Q5 four. Each author wrote only its own file.
 - **Thirteen verifier runs**, two stages each: one per Q1 to Q4 candidate from the other provider
   than its author, and two per Q5 candidate, one from each provider.
-- **Telemetry:** 35 invocation records in the first round; 15 more after the review.
+- **Telemetry:** 35 invocation records in the first round; 15 after the first review; 2 after the final one.
 
 ## Results
 
@@ -76,11 +98,13 @@ apart from the checks table.
 
 ## Checks run
 
+Current results, after the final review:
+
 | Check | Result |
 |-------|--------|
-| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 0 sheets, 0 warnings (rerun after the revisions) |
-| `uv run pytest -q` | 71 passed (rerun after the revisions) |
-| `uv run python tools/render.py --preview ma-0001 ... ma-0009` | PASS: all nine statements typeset (rerun after the revisions) |
+| `uv run python tools/check.py` | PASS: 20 skills, 10 problems, 0 sheets, 0 warnings |
+| `uv run pytest -q` | 75 passed |
+| `uv run python tools/render.py --preview ma-0001 ... ma-0009` | PASS: all nine statements typeset |
 | `uv run python tools/render.py experiments/cm-001/proposed-sheet.yml --draft` | PASS: four pages, marked DRAFT |
 | Final sheet render, without `--draft` | Not run: the problems are not verified |
 | Blind-solve files unchanged after the review stage | Confirmed by hash for all 13 first-round and all 6 reverification runs |
@@ -120,7 +144,6 @@ apart from the checks table.
 
 ## Waiting on
 
-- **The curriculum manager:** confirmation of the three revisions; a ruling on ma-0005's difficulty
-  and the other open points in [revision.md](revision.md).
-- **The operator:** approval before any problem is marked verified, the sheet definition moves to
-  `sheets/`, or this pull request is merged.
+- **The curriculum manager:** review of the final layout, from the draft PDF the operator uploads.
+- **The operator:** approval of formal release. Only then are the five problems marked verified,
+  the definition moved to `sheets/`, and this pull request reported ready to merge.

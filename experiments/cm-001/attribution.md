@@ -52,3 +52,13 @@ All at high effort, as requested.
   as it stands; the first prompt gave no such guidance. That points to the first round's three
   FAIL_REVIEW verdicts coming from how the verdict was defined as much as from the model, but it is
   three problems and one changed prompt, not a controlled comparison.
+
+## After the final review
+
+- The final changes to ma-0005 and the marking note on ma-0003 were made by the orchestrator
+  (`claude-fable-5-2`), not by an author run.
+- Recheckers of ma-0005: `claude-sonnet-5-6` (PASS) and `gpt-6.2-sol` (FAIL, on the part (a) skill
+  listing). This is again `gpt-6.2-sol` alone returning a failing verdict, and again on
+  classification, not mathematics. Unlike the first round's difficulty differences, the point is a
+  specific one that the other checker did not consider, and it was marked blocking under a prompt
+  that defines the term.

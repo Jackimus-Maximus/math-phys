@@ -10,6 +10,10 @@ written, and those files are in commit `288bcec`. Authors and verifiers are not 
 
 Every candidate is still `draft`. Nothing is marked verified and no sheet exists under `sheets/`.
 
+This file is the record as it stood before the curriculum manager's final review. What that review
+decided, including ma-0005's difficulty and the answer boxes, is in
+[final-decisions.md](final-decisions.md).
+
 ## Disposition
 
 | Candidate | Slot | Review's ruling | Done |

@@ -1,0 +1,13 @@
+{
+  "solution_correct": true,
+  "rubric_ok": true,
+  "metadata_ok": false,
+  "difficulty": 3,
+  "issues": [
+    "Part (a) credits ma.num.signed even though the rubric allows full credit with x = 0 and a constant-term explanation, without separate evidence of signed-number skill."
+  ],
+  "blocking_issues": [
+    "Part (a) credits ma.num.signed even though the rubric allows full credit with x = 0 and a constant-term explanation, without separate evidence of signed-number skill."
+  ],
+  "verdict": "FAIL"
+}
